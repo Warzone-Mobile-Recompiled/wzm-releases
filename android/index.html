@@ -56,14 +56,30 @@ async function layout(blob) {
   if (cdOff >= 32) { const t = await u8(blob, cdOff - 24, cdOff); if (dec.decode(t.slice(8)) === MAGIC) end = cdOff - (le(t, 0, 8) + 8); }
   return {end, cdOff, cdSize, eocd: rec};
 }
-async function entries(blob) {
-  const L = await layout(blob), cd = await u8(blob, L.cdOff, L.cdOff + L.cdSize), out = []; let p = 0;
+async function cd64(blob) {   // the outer .apks may be zip64 (SAI and 7-Zip write it): central directory from the zip64 end record
+  const {off, rec} = await eocdOf(blob);
+  let cdSize = le(rec, 12, 4), cdOff = le(rec, 16, 4);
+  if (off >= 20) {
+    const loc = await u8(blob, off - 20, off);
+    if (le(loc, 0, 4) === 0x07064b50) { const zo = le(loc, 8, 8), z = await u8(blob, zo, zo + 56); if (le(z, 0, 4) === 0x06064b50) { cdSize = le(z, 40, 8); cdOff = le(z, 48, 8); } }
+  }
+  return {cdOff, cdSize};
+}
+async function entries(blob, zip64) {
+  const L = zip64 ? await cd64(blob) : await layout(blob), cd = await u8(blob, L.cdOff, L.cdOff + L.cdSize), out = []; let p = 0;
   while (p < cd.length) {
     if (le(cd, p, 4) !== 0x02014b50) throw Error('bad central directory');
     const e = {verMade: le(cd, p + 4, 2), verNeed: le(cd, p + 6, 2), flags: le(cd, p + 8, 2), method: le(cd, p + 10, 2), mtime: le(cd, p + 12, 2), mdate: le(cd, p + 14, 2),
       crc: le(cd, p + 16, 4), csize: le(cd, p + 20, 4), usize: le(cd, p + 24, 4), iattr: le(cd, p + 36, 2), eattr: le(cd, p + 38, 4), loff: le(cd, p + 42, 4)};
     const nl = le(cd, p + 28, 2), xl = le(cd, p + 30, 2), cl = le(cd, p + 32, 2);
     e.nameB = cd.slice(p + 46, p + 46 + nl); e.name = dec.decode(e.nameB); e.cx = cd.slice(p + 46 + nl, p + 46 + nl + xl); e.cc = cd.slice(p + 46 + nl + xl, p + 46 + nl + xl + cl);
+    if (zip64 && (e.usize === 0xffffffff || e.csize === 0xffffffff || e.loff === 0xffffffff)) {   // zip64 extra field 0x0001
+      for (let q = 0; q + 4 <= e.cx.length;) {
+        const id = le(e.cx, q, 2), n = le(e.cx, q + 2, 2);
+        if (id === 1) { let r = q + 4; for (const k of ['usize', 'csize', 'loff']) if (e[k] === 0xffffffff) { e[k] = le(e.cx, r, 8); r += 8; } }
+        q += 4 + n;
+      }
+    }
     out.push(e); p += 46 + nl + xl + cl;
   }
   return out;
@@ -219,7 +235,7 @@ async function apks(files, say) {
 async function inputs(fileList) {   // one .apks / zip, or several .apk files -> [{name, blob}]
   const fl = Array.from(fileList);
   if (fl.length === 1 && !/\.apk$/i.test(fl[0].name)) {
-    const ents = (await entries(fl[0])).filter(e => /\.apk$/i.test(e.name));
+    const ents = (await entries(fl[0], true)).filter(e => /\.apk$/i.test(e.name));
     if (!ents.length) throw Error('no .apk files inside ' + fl[0].name);
     const out = []; for (const e of ents) out.push({name: e.name, blob: await entryBytes(fl[0], e)}); return out;
   }

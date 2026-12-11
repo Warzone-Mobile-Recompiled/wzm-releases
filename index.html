@@ -7,736 +7,454 @@
 <meta name="description" content="Warzone Mobile 3.10 with the Recomp Mod: native Windows PC port and patched Android build. No game files distributed.">
 <meta name="theme-color" content="#0b0b0b">
 <style>
-@font-face{font-family:"Barlow Condensed";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow Condensed";font-weight:800;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
 :root{
-  --bg:#0b0b0b; --panel:#141416; --card:#18181a; --raise:#222224; --btn:#262628; --line:#2c2c2f;
+  --bg:#0b0b0b; --card:#18181a; --raise:#222224; --btn:#262628; --line:#2c2c2f;
   --ink:#eee; --dim:#a3a3a6; --mute:#6d6d72;
-  --y:#ECEC70; --y2:#CDCE4A; --yb:#F1F144; --olive:#5C5C3A; --dark:#1a1a1a;
-  --discord:#5865F2;
+  --y:#ECEC70; --y2:#CDCE4A; --yb:#F1F144; --olive:#5C5C3A; --dark:#1a1a1a; --discord:#5865F2;
   --cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --body:"Barlow",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 ::selection{background:var(--y);color:var(--dark)}
 a{color:inherit}
 img{display:block;max-width:100%}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.up{text-transform:uppercase}
-.cond{font-family:var(--cond)}
-.y{color:var(--y)}
+b{color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
 
-/* ---------- top bar (as the PC hub) ---------- */
+/* top bar */
 .top{position:fixed;inset:0 0 auto 0;z-index:40;background:rgba(11,11,11,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:20px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
-.brand b{display:grid;place-items:center;width:34px;height:34px;background:var(--y);color:var(--dark);font:800 17px var(--cond);letter-spacing:.02em}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand i{display:grid;place-items:center;width:34px;height:34px;background:var(--y);color:var(--dark);font:800 17px var(--cond);font-style:normal}
 .brand span{font:700 21px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase}
-.brand span i{font-style:normal;color:var(--y)}
+.brand span em{font-style:normal;color:var(--y)}
 .tabs{display:flex;gap:4px;margin:0 auto;height:100%}
-.tabs a{display:flex;align-items:center;padding:0 14px;height:100%;text-decoration:none;font:600 16px var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-bottom:3px solid transparent;margin-bottom:-1px;transition:color .15s}
+.tabs a{display:flex;align-items:center;padding:0 14px;text-decoration:none;font:600 16px var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-bottom:3px solid transparent;margin-bottom:-1px}
 .tabs a:hover{color:#fff}
 .tabs a.on{color:#fff;border-bottom-color:var(--y)}
-.tools{display:flex;gap:8px;flex:0 0 auto}
-.chip-btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;background:var(--btn);border:0;color:#fff;font:700 14px var(--cond);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none}
-.chip-btn:hover{background:#333336}
-.chip-btn.dc{background:var(--discord)}
-.chip-btn.dc:hover{background:#4752C4}
-.chip-btn svg{width:16px;height:16px;fill:currentColor}
-.chip-btn.cf{background:var(--y);color:var(--dark)}
-.chip-btn.cf:hover{filter:brightness(1.07);background:var(--y)}
-@media (max-width:900px){
+.tools{display:flex;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;background:var(--btn);border:0;color:#fff;font:700 14px var(--cond);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.chip:hover{background:#333336}
+.chip svg{width:16px;height:16px;fill:currentColor}
+.chip.cf{background:var(--y);color:var(--dark)}
+.chip.dc{background:var(--discord)}
+@media (max-width:820px){
   .top .wrap{flex-wrap:wrap;height:auto;padding-top:10px;gap:10px}
-  .tabs{order:3;width:100%;overflow-x:auto;height:44px;margin:0;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
+  .tabs{order:3;width:100%;height:44px;margin:0;overflow-x:auto;scrollbar-width:none}
   .tools{margin-left:auto}
-  .chip-btn .lbl{display:none}
-  html{scroll-padding-top:120px}
+  .chip .lbl{display:none}
+  html{scroll-padding-top:124px}
 }
+@media (max-width:480px){.brand span{font-size:17px}.chip{padding:0 9px}}
 
-/* ---------- hero ---------- */
-.hero{position:relative;padding:128px 0 72px;border-bottom:1px solid var(--line);overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:url(img/verdansk.jpg) center/cover no-repeat;opacity:.55}
-.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 8%,rgba(11,11,11,.82) 48%,rgba(11,11,11,.35)),linear-gradient(0deg,var(--bg),transparent 45%)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center}
-@media (max-width:960px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:150px}}
+/* hero */
+.hero{position:relative;padding:136px 0 76px;border-bottom:1px solid var(--line);overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url(img/verdansk.jpg) center/cover;opacity:.5}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 10%,rgba(11,11,11,.75) 55%,rgba(11,11,11,.3)),linear-gradient(0deg,var(--bg),transparent 50%)}
+.hero .wrap{position:relative}
+@media (max-width:820px){.hero{padding-top:150px}}
 .kicker{display:inline-block;padding:5px 12px;border-left:4px solid var(--y);background:rgba(236,236,112,.08);color:var(--y);font:700 14px var(--cond);letter-spacing:.2em;text-transform:uppercase}
-h1{margin:18px 0 14px;font:800 clamp(52px,8.4vw,104px)/.88 var(--cond);letter-spacing:.01em;text-transform:uppercase}
+h1{margin:18px 0 14px;font:800 clamp(46px,8vw,96px)/.9 var(--cond);text-transform:uppercase}
 h1 span{display:block;color:var(--y)}
-.lead{max-width:560px;margin:0 0 20px;color:#cfcfd2;font-size:17px}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.fact{padding:6px 12px;background:var(--panel);border:1px solid var(--line);font:600 14px var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
-.fact b{color:#fff;font-weight:700}
-.fact.hl{border-color:rgba(236,236,112,.45);color:var(--y)}
-
-/* lobby PLAY button: yellow face + olive strip */
-.play{display:block;width:100%;max-width:520px;border:0;padding:0;margin:0 0 12px;cursor:pointer;text-align:center;text-decoration:none;background:none;font:inherit}
-.play .face{display:flex;align-items:center;justify-content:center;gap:14px;padding:16px 20px;background:linear-gradient(180deg,var(--y),var(--y2));color:var(--dark);font:800 27px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase;transition:filter .15s}
-.play .face .tri{font-size:16px;opacity:.8}
+.lead{max-width:540px;margin:0 0 28px;color:#cfcfd2;font-size:17px}
+.cta{max-width:500px}
+.play{display:block;width:100%;border:0;padding:0;margin:0 0 12px;cursor:pointer;background:none;font:inherit;text-align:center}
+.play .face{display:flex;align-items:center;justify-content:center;gap:14px;padding:16px 18px;background:linear-gradient(180deg,var(--y),var(--y2));color:var(--dark);font:800 26px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase}
+.play .face small{font-size:15px;opacity:.75}
 .play .strip{display:block;padding:7px 12px;background:var(--olive);color:var(--yb);font:600 14px var(--cond);letter-spacing:.14em;text-transform:uppercase}
 .play:hover .face{filter:brightness(1.07)}
 .play.alt .face{background:var(--raise);color:#fff;box-shadow:inset 0 0 0 2px var(--y)}
-.play.alt:hover .face{background:#2c2c2e}
-.play.alt .face .tri{color:var(--y)}
+.play.alt .face small{color:var(--y);opacity:1}
 .play.alt .strip{background:#2a2a1c}
-@media (max-width:480px){.play .face{font-size:22px;gap:10px;padding:14px 12px}.play .strip{font-size:12.5px;letter-spacing:.1em}h1{font-size:46px}}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px}
-@media (max-width:520px){.row2{grid-template-columns:1fr}}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 16px;background:var(--btn);color:#fff;border:0;text-decoration:none;cursor:pointer;font:700 16px var(--cond);letter-spacing:.12em;text-transform:uppercase}
+@media (max-width:480px){.play .face{font-size:22px;padding:14px 10px}.play .strip{font-size:12.5px;letter-spacing:.1em}}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media (max-width:520px){.row{grid-template-columns:1fr}}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 14px;background:var(--btn);color:#fff;border:0;text-decoration:none;cursor:pointer;font:700 15px var(--cond);letter-spacing:.12em;text-transform:uppercase;text-align:center}
 .btn:hover{background:#333336}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
 .btn.dc{background:var(--discord)}
 .btn.dc:hover{background:#4752C4}
-.btn.go{background:var(--y);color:var(--dark)}
-.btn.go:hover{filter:brightness(1.07)}
-.btn.cf{grid-column:1/-1;background:#2a2a1c;color:var(--yb);box-shadow:inset 0 0 0 1px rgba(236,236,112,.35)}
+.btn.cf{background:#2a2a1c;color:var(--yb);box-shadow:inset 0 0 0 1px rgba(236,236,112,.35)}
 .btn.cf:hover{background:#34341f}
-.btn.cf{height:auto;min-height:50px;padding:10px 16px;text-align:center}
-@media (max-width:480px){.brand span{font-size:17px}.chip-btn{padding:0 9px}.btn.cf{font-size:15px;letter-spacing:.08em}}
-.btn svg{width:18px;height:18px;fill:currentColor}
 
-/* hero right: lobby card */
-.mode-card{background:var(--card);border-left:5px solid var(--y);box-shadow:0 24px 60px rgba(0,0,0,.55)}
-.mode-card .shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
-.mode-card .shot img{width:100%;height:100%;object-fit:cover}
-.mode-card .shot .tag{position:absolute;left:0;top:14px;padding:5px 12px;background:var(--y);color:var(--dark);font:800 14px var(--cond);letter-spacing:.14em;text-transform:uppercase}
-.stats{display:grid;grid-template-columns:repeat(3,1fr)}
-.stats div{padding:14px 12px;border-right:1px solid var(--line)}
-.stats div:last-child{border-right:0}
-.stats small{display:block;color:var(--mute);font:600 12px var(--cond);letter-spacing:.16em;text-transform:uppercase}
-.stats b{font:700 20px var(--cond);letter-spacing:.04em;text-transform:uppercase}
-
-/* ---------- sections ---------- */
-section.blk{padding:88px 0 0}
-.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+/* sections */
+section.blk{padding:80px 0 0}
+.head{margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .head small{display:block;color:var(--y);font:700 14px var(--cond);letter-spacing:.22em;text-transform:uppercase}
-h2{margin:2px 0 0;font:800 clamp(34px,5vw,54px)/1 var(--cond);text-transform:uppercase;letter-spacing:.02em}
-.head p{margin:0;color:var(--dim);max-width:460px;font-size:15px}
-h3{margin:0 0 10px;font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.04em}
+h2{margin:2px 0 0;font:800 clamp(34px,5vw,50px)/1 var(--cond);text-transform:uppercase}
+h3{margin:0 0 14px;font:700 26px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.04em}
+.sub{color:var(--y);font:700 14px var(--cond);letter-spacing:.2em;text-transform:uppercase;margin:0 0 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.card{background:var(--card);border-left:5px solid var(--y);padding:24px 26px;display:flex;flex-direction:column}
+.needs{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:7px;color:#d3d3d6;font-size:15px}
+.needs li{position:relative;padding-left:20px}
+.needs li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;background:var(--y)}
+.steps{list-style:none;counter-reset:s;margin:0 0 22px;padding:0;display:grid;gap:12px;color:#d3d3d6;font-size:15px}
+.steps li{counter-increment:s;position:relative;padding-left:44px;min-height:30px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;display:grid;place-items:center;background:var(--y);color:var(--dark);font:800 17px var(--cond)}
+.card .btn.go{margin-top:auto;background:var(--y);color:var(--dark)}
+.card .btn.go:hover{filter:brightness(1.07)}
 
-/* modes */
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media (max-width:900px){.modes{grid-template-columns:1fr}}
-.mode{position:relative;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;background:#000;overflow:hidden;border-left:5px solid var(--y)}
-.mode img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:transform .6s,opacity .3s}
-.mode:hover img{transform:scale(1.05);opacity:.7}
-.mode::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,11,11,.96) 25%,rgba(11,11,11,.1))}
-.mode > *:not(img){position:relative;z-index:1}
-.mode small{color:var(--y);font:700 13px var(--cond);letter-spacing:.2em;text-transform:uppercase}
-.mode h3{font-size:32px;margin:2px 0 8px}
-.mode p{margin:0;color:#cfcfd2;font-size:15px}
-
-/* gameplay */
-.video{background:var(--card);border-left:5px solid var(--y);padding:14px;margin-bottom:16px}
-.video .vh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.video .vh h3{margin:0;font-size:22px}
-.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
-.video p{margin:8px 0 0;color:var(--mute);font-size:13px}
-.video p a{color:var(--y)}
-.pill{padding:3px 9px;background:var(--btn);color:var(--dim);font:700 12px var(--cond);letter-spacing:.16em;text-transform:uppercase}
-.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.gallery .shot-btn{grid-column:span 2}
-.gallery .shot-btn:nth-child(-n+2){grid-column:span 3}
-@media (max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}.gallery .shot-btn,.gallery .shot-btn:nth-child(-n+2){grid-column:span 1}.gallery .shot-btn:first-child{grid-column:span 2}}
-@media (max-width:560px){.gallery{grid-template-columns:1fr}.gallery .shot-btn:first-child{grid-column:span 1}}
-.shot-btn{position:relative;padding:0;border:0;background:#000;cursor:zoom-in;overflow:hidden;aspect-ratio:16/9;outline-offset:3px}
-.shot-btn img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .5s,opacity .3s}
-.shot-btn:hover img,.shot-btn:focus-visible img{transform:scale(1.05);opacity:1}
-.shot-btn span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;background:linear-gradient(0deg,rgba(0,0,0,.92),transparent);color:#fff;text-align:left;font:700 17px var(--cond);letter-spacing:.06em;text-transform:uppercase}
-.shot-btn:hover span{color:var(--y)}
-
-/* requirements tabs (yellow underline like the hub) */
-.seg{display:flex;gap:2px;margin-bottom:0;border-bottom:1px solid var(--line)}
-.seg button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:12px 22px;color:var(--dim);font:700 18px var(--cond);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.seg button:hover{color:#fff}
-.seg button.on{color:#fff;border-bottom-color:var(--y)}
-.card{background:var(--card);border-left:5px solid var(--y);padding:24px 26px}
-.reqs{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
-.reqs li{position:relative;padding-left:22px;color:#d8d8db}
-.reqs li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;background:var(--y)}
-.reqs li b{color:#fff}
-.note{display:flex;gap:12px;padding:12px 14px;background:rgba(236,236,112,.07);border-left:3px solid var(--y);color:#d8d8db;font-size:14px;margin-top:14px}
-.note b{color:var(--y)}
-
-/* install */
-.install{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
-@media (max-width:960px){.install{grid-template-columns:1fr}}
-.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}
-.steps li{counter-increment:s;position:relative;padding-left:46px;min-height:32px;color:#d8d8db}
-.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;display:grid;place-items:center;background:var(--y);color:var(--dark);font:800 18px var(--cond)}
-.steps li b{color:#fff}
-.steps li ul{margin:6px 0 0;padding-left:18px;color:var(--dim);list-style:square}
-.steps li li{counter-increment:none;padding-left:0;min-height:0}
-.steps li li::before{content:none}
-.steps li a{color:var(--y);word-break:break-all}
-.sub{color:var(--y);font:700 14px var(--cond);letter-spacing:.2em;text-transform:uppercase}
-.divider{height:1px;background:var(--line);margin:26px 0}
-.notes-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:14.5px;color:#d0d0d3}
-.notes-list li{padding-bottom:12px;border-bottom:1px solid var(--line)}
-.notes-list li:last-child{border-bottom:0}
-.ntag{display:inline-block;margin-right:6px;padding:1px 7px;background:var(--y);color:var(--dark);font:800 12px/1.6 var(--cond);letter-spacing:.12em;vertical-align:1px}
-.ntag.fix{background:#7fd37f}
-.ntag.change{background:#9db7ff}
-.rel-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.rel-head span{color:var(--mute);font:600 14px var(--cond);letter-spacing:.12em;text-transform:uppercase}
-.more{display:inline-block;margin-top:14px;color:var(--y);font:700 15px var(--cond);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+/* patch notes */
+.rel{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.rel h3{margin:0}
+.rel span{color:var(--mute);font:600 14px var(--cond);letter-spacing:.12em;text-transform:uppercase}
+.notes{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:10px;font-size:14.5px;color:#d0d0d3}
+.notes li{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.notes li:last-child{border-bottom:0}
+.notes.caps li{font:600 15.5px/1.35 var(--cond);letter-spacing:.04em}
+.tag{display:inline-block;margin-right:6px;padding:1px 7px;background:var(--y);color:var(--dark);font:800 12px/1.6 var(--cond);letter-spacing:.12em;vertical-align:1px}
+.tag.fix{background:#7fd37f}
+.tag.change{background:#9db7ff}
+.more{margin-top:auto;padding-top:8px;color:var(--y);font:700 15px var(--cond);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
 .more:hover{text-decoration:underline}
 
-/* footer */
-footer{margin-top:96px;border-top:1px solid var(--line);background:#080808}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;padding-top:28px;padding-bottom:28px}
-footer p{margin:4px 0 0;color:var(--mute);font-size:13px;max-width:620px}
-footer .links{display:flex;gap:8px;flex-wrap:wrap}
+/* gameplay */
+.video{background:var(--card);border-left:5px solid var(--y);padding:12px;margin-bottom:12px}
+.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media (max-width:900px){.gallery{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.gallery{grid-template-columns:repeat(2,1fr)}}
+.shot{position:relative;padding:0;border:0;background:#000;cursor:zoom-in;overflow:hidden;aspect-ratio:16/9}
+.shot img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .4s,opacity .3s}
+.shot:hover img{transform:scale(1.06);opacity:1}
 
-/* ---------- overlays ---------- */
+footer{margin-top:88px;border-top:1px solid var(--line);background:#080808}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:26px;padding-bottom:26px}
+footer p{margin:0;color:var(--mute);font-size:13px;max-width:600px}
+footer .tools{flex-wrap:wrap}
+
+/* overlays */
 .ov{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,5,5,.9);backdrop-filter:blur(8px)}
 .ov.open{display:flex}
-.dlg{width:100%;max-width:680px;max-height:calc(100vh - 32px);overflow:auto;background:var(--card);border-left:5px solid var(--y);box-shadow:0 30px 80px rgba(0,0,0,.7)}
-.dlg-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:#101011;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}
-.dlg-top small{display:block;color:var(--y);font:700 13px var(--cond);letter-spacing:.2em;text-transform:uppercase}
-.dlg-top h3{margin:0;font-size:26px}
+.dlg{width:100%;max-width:640px;max-height:calc(100vh - 32px);overflow:auto;background:var(--card);border-left:5px solid var(--y)}
+.dlg-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:#101011;border-bottom:1px solid var(--line);position:sticky;top:0}
+.dlg-top h3{margin:0}
 .x{width:40px;height:40px;border:0;background:var(--btn);color:#fff;font:700 20px var(--cond);cursor:pointer}
 .x:hover{background:#3a3a3d}
 .dlg-body{padding:20px}
-.dlg-body .reqs{margin-bottom:18px;font-size:15px}
-.dlg-body .steps{font-size:15px}
-.lock{margin-top:20px;padding:14px;background:#0f0f10;border:1px solid var(--line)}
-.lock-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font:600 15px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.lock-row b{padding:2px 9px;background:var(--olive);color:var(--yb);font-weight:700}
 .bar{height:6px;background:#2a2a2c;margin:10px 0 14px}
 .bar i{display:block;height:100%;width:0;background:var(--y);transition:width .25s linear}
-.dl{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;margin-top:8px;text-decoration:none;font:800 19px var(--cond);letter-spacing:.1em;text-transform:uppercase}
-.dl.locked{background:var(--btn);color:var(--mute);pointer-events:none;cursor:not-allowed}
+.lockrow{display:flex;justify-content:space-between;align-items:center;font:600 15px var(--cond);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.lockrow b{padding:2px 9px;background:var(--olive);color:var(--yb)}
+.dl{display:flex;align-items:center;justify-content:center;width:100%;height:54px;margin-top:8px;text-decoration:none;font:800 19px var(--cond);letter-spacing:.1em;text-transform:uppercase}
+.dl.locked{background:var(--btn);color:var(--mute);pointer-events:none}
 .dl.ready{background:linear-gradient(180deg,var(--y),var(--y2));color:var(--dark)}
-.dl.ready:hover{filter:brightness(1.07)}
-.dl.sec.ready{background:var(--raise);color:#fff;box-shadow:inset 0 0 0 2px var(--y)}
-.dl-note{margin:10px 0 0;color:var(--mute);font-size:12.5px;text-align:center;word-break:break-all}
-
-/* language gate */
-#gate .dlg{max-width:560px;text-align:center}
-#gate .dlg-body{padding:34px 28px}
-#gate h2{font-size:44px;margin:10px 0 6px}
-#gate p{color:var(--dim);margin:0 0 24px}
-.langs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:480px){.langs{grid-template-columns:1fr}}
-.langs button{padding:20px 12px;background:var(--btn);border:0;color:#fff;cursor:pointer;border-bottom:3px solid transparent}
-.langs button:hover,.langs button:focus-visible{background:#303033;border-bottom-color:var(--y)}
-.langs b{display:block;font:800 28px var(--cond);letter-spacing:.08em}
-.langs span{color:var(--dim);font:600 13px var(--cond);letter-spacing:.14em;text-transform:uppercase}
-
-/* lightbox */
+.dl.ready.sec{background:var(--raise);color:#fff;box-shadow:inset 0 0 0 2px var(--y)}
 #lb .frame{position:relative;max-width:1200px;width:100%}
-#lb img{width:100%;max-height:78vh;object-fit:contain;background:#000;border-left:5px solid var(--y)}
-#lb .cap{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
-#lb .cap h4{margin:0;font:700 22px var(--cond);text-transform:uppercase;letter-spacing:.06em}
-#lb .cap span{color:var(--y);font:600 14px var(--cond);letter-spacing:.14em;text-transform:uppercase}
-#lb .nav{display:flex;gap:8px}
-.x.c{position:absolute;right:0;top:-50px}
+#lb img{width:100%;max-height:82vh;object-fit:contain;background:#000;border-left:5px solid var(--y)}
+#lb .nav{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
 </style>
 </head>
 <body>
 
-<!-- ============ TOP BAR ============ -->
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#home"><b>WZ</b><span>Warzone <i>Recomp</i></span></a>
+    <a class="brand" href="#home"><i>WZ</i><span>Warzone <em>Recomp</em></span></a>
     <nav class="tabs" id="tabs">
-      <a href="#home" data-i18n="nav_home">Home</a>
-      <a href="#modes" data-i18n="nav_modes">Modes</a>
-      <a href="#gameplay" data-i18n="nav_gameplay">Gameplay</a>
-      <a href="#requirements" data-i18n="nav_req">Requirements</a>
-      <a href="#install" data-i18n="nav_install">Install</a>
+      <a href="#home" data-t="nav_home">Home</a>
+      <a href="#install" data-t="nav_install">Install</a>
+      <a href="#notes" data-t="nav_notes">Patch notes</a>
+      <a href="#gameplay">Gameplay</a>
     </nav>
     <div class="tools">
-      <button class="chip-btn" id="langBtn" type="button" onclick="openGate()" title="Language / Idioma">ES / EN</button>
-      <a class="chip-btn cf" href="https://buymeacoffee.com/wzmrecomp" target="_blank" rel="noopener" title="Buy Me a Coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-2h1.5a.5.5 0 0 0 0-1H17V9zM7 2.5c.8.9.8 2.1 0 3M10.5 2.5c.8.9.8 2.1 0 3M14 2.5c.8.9.8 2.1 0 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="lbl" data-i18n="support_short">Support</span></a>
-      <a class="chip-btn dc" href="https://discord.gg/dMMKMASgf" target="_blank" rel="noopener" title="Discord">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.6 1.25a18.27 18.27 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.04.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-2a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.12l.37-.3a.07.07 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.06 0a.07.07 0 0 1 .08 0l.37.3a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.88.9a.08.08 0 0 0-.04.1c.36.7.78 1.36 1.23 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .04-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg>
-        <span class="lbl">Discord</span>
-      </a>
+      <button class="chip" id="langBtn" type="button" onclick="setLang(lang==='es'?'en':'es')" title="Español / English">ES</button>
+      <a class="chip cf" href="https://buymeacoffee.com/wzmrecomp" target="_blank" rel="noopener" title="Buy Me a Coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-2h1.5a.5.5 0 0 0 0-1H17V9z"/></svg><span class="lbl" data-t="support">Support</span></a>
+      <a class="chip dc" href="https://discord.gg/dMMKMASgf" target="_blank" rel="noopener" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52c-.21.38-.44.86-.6 1.25a18.3 18.3 0 0 0-5.49 0c-.16-.39-.4-.87-.62-1.250a19.7 19.7 0 0 0-4.88 1.52C.53 9.05-.32 13.58.1 18.06a19.9 19.9 0 0 0 6.03 3.09c.46-.63.87-1.3 1.23-2a13 13 0 0 1-1.88-.9l.37-.3c3.93 1.8 8.18 1.8 12.06 0l.37.3c-.6.35-1.22.65-1.88.9.36.7.78 1.36 1.23 2a19.8 19.8 0 0 0 6.04-3.09c.5-5.18-.84-9.67-3.55-13.69zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42 2.18 1.1 2.16 2.42c0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42 2.18 1.1 2.16 2.42c0 1.33-.95 2.42-2.16 2.42z"/></svg><span class="lbl">Discord</span></a>
     </div>
   </div>
 </header>
 
 <main>
-<!-- ============ HERO ============ -->
 <section class="hero" id="home">
   <div class="hero-bg"></div>
   <div class="wrap">
-    <div>
-      <span class="kicker" data-i18n="hero_kicker">Recomp Mod · Windows PC &amp; Android</span>
-      <h1>Warzone Mobile <span>Recompiled</span></h1>
-      <p class="lead" data-i18n="hero_lead">Warzone Mobile 3.10 kept alive: a native Windows port built from your own copy, and the same mod patched into the Android game. Offline matches with bots, multiplayer and Battle Royale, PC menus and settings, and online play.</p>
-      <div class="facts">
-        <span class="fact hl"><b class="js-rel">WZM-RC53</b></span>
-        <span class="fact" data-i18n="fact_own">Bring your own .apks</span>
-        <span class="fact" data-i18n="fact_free">Free · no game files here</span>
-      </div>
+    <span class="kicker" data-t="kicker">Recomp Mod · Windows PC &amp; Android</span>
+    <h1>Warzone Mobile <span>Recompiled</span></h1>
+    <p class="lead" data-t="lead">Warzone Mobile 3.10 kept alive. Offline matches with bots, multiplayer and Battle Royale, PC menus and online play. Free, and made from your own copy of the game.</p>
+    <div class="cta">
       <button class="play" type="button" onclick="openDl('pc')">
-        <span class="face"><span class="tri">▷</span><span data-i18n="btn_pc">Install on PC</span><span class="tri">◁</span></span>
-        <span class="strip"><span class="js-rel">WZM-RC53</span> · <span data-i18n="btn_pc_sub">Windows 10/11 · Vulkan GPU</span></span>
+        <span class="face"><small>▷</small><span data-t="pc">Install on PC</span><small>◁</small></span>
+        <span class="strip"><span class="js-pc">WZM-RC53</span> · Windows 10/11 · Vulkan</span>
       </button>
       <button class="play alt" type="button" onclick="openDl('android')">
-        <span class="face"><span class="tri">▷</span><span data-i18n="btn_and">Install on Android</span><span class="tri">◁</span></span>
-        <span class="strip" data-i18n="btn_and_sub">Patcher in the browser · your Lab .apks + SAI</span>
+        <span class="face"><small>▷</small><span data-t="and">Install on Android</span><small>◁</small></span>
+        <span class="strip"><span data-t="and_strip">Patcher</span> · <span class="js-and">Build 202612111130</span></span>
       </button>
-      <div class="row2">
-        <a class="btn dc" href="https://discord.gg/dMMKMASgf" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.86-.6 1.25a18.27 18.27 0 0 0-5.49 0 12.6 12.6 0 0 0-.62-1.25.08.08 0 0 0-.08-.04 19.7 19.7 0 0 0-4.88 1.52.07.07 0 0 0-.04.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-2a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.12l.37-.3a.07.07 0 0 1 .08-.01c3.93 1.8 8.18 1.8 12.06 0a.07.07 0 0 1 .08 0l.37.3a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.88.9a.08.08 0 0 0-.04.1c.36.7.78 1.36 1.23 2a.08.08 0 0 0 .08.03 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .04-.06c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg>
-          <span data-i18n="btn_discord">Join the Discord</span>
-        </a>
-        <a class="btn" href="#gameplay" data-i18n="btn_watch">Watch gameplay</a>
-        <a class="btn cf" href="https://buymeacoffee.com/wzmrecomp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-2h1.5a.5.5 0 0 0 0-1H17V9zM7 2.5c.8.9.8 2.1 0 3M10.5 2.5c.8.9.8 2.1 0 3M14 2.5c.8.9.8 2.1 0 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span data-i18n="support_long">Support the project · Buy Me a Coffee</span></a>
+      <div class="row">
+        <a class="btn dc" href="https://discord.gg/dMMKMASgf" target="_blank" rel="noopener">Discord</a>
+        <a class="btn" href="#gameplay">Gameplay</a>
+        <a class="btn cf" href="https://buymeacoffee.com/wzmrecomp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-2h1.5a.5.5 0 0 0 0-1H17V9z"/></svg><span data-t="support">Support</span></a>
       </div>
     </div>
-
-    <aside class="mode-card" aria-hidden="true">
-      <div class="shot"><img src="img/crash.png" alt=""><span class="tag" data-i18n="card_tag">Multiplayer · Crash</span></div>
-      <div class="stats">
-        <div><small data-i18n="st_pc">PC</small><b>Windows</b></div>
-        <div><small data-i18n="st_and">Android</small><b>ARM64</b></div>
-        <div><small data-i18n="st_lang">Site</small><b>ES / EN</b></div>
-      </div>
-    </aside>
   </div>
 </section>
 
-<!-- ============ MODES ============ -->
-<section class="blk" id="modes">
-  <div class="wrap">
-    <div class="head">
-      <div><small data-i18n="modes_kicker">Select mode</small><h2 data-i18n="modes_title">Game modes</h2></div>
-      <p data-i18n="modes_sub">Local matches with bots on every mode, or host and join games online.</p>
-    </div>
-    <div class="modes">
-      <article class="mode"><img src="img/verdansk.jpg" alt="" loading="lazy">
-        <small>Verdansk</small><h3>Battle Royale</h3>
-        <p data-i18n="m1">Jump from the C130, loot, call in your loadout and fight for the last circle against squads of bots.</p></article>
-      <article class="mode"><img src="img/rebirth.jpg" alt="" loading="lazy">
-        <small>Rebirth Island</small><h3 data-i18n="m2t">Resurgence</h3>
-        <p data-i18n="m2">Fast fights on Rebirth Island: as long as one squad member is alive, the others redeploy.</p></article>
-      <article class="mode"><img src="img/rust.png" alt="" loading="lazy">
-        <small data-i18n="m3k">Classic maps</small><h3 data-i18n="m3t">Multiplayer</h3>
-        <p data-i18n="m3">Team Deathmatch, Domination, Hardpoint and more on Shipment, Rust, Crash and the rest, with bots from Recruit to Realistic.</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ GAMEPLAY ============ -->
-<section class="blk" id="gameplay">
-  <div class="wrap">
-    <div class="head">
-      <div><small data-i18n="gal_kicker">In-game captures</small><h2>Gameplay</h2></div>
-      <p data-i18n="gal_hint">Click a screenshot to see it full size.</p>
-    </div>
-    <div class="video">
-      <div class="vh"><h3 data-i18n="vid_title">Match recording · WZM 3.10</h3><span class="pill">YouTube</span></div>
-      <iframe src="https://www.youtube-nocookie.com/embed/jNMMHxLnJ9A" title="Warzone Mobile Recompiled gameplay" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      <p data-i18n="vid_note">Not playing here? <a href="https://youtu.be/jNMMHxLnJ9A" target="_blank" rel="noopener">Open it on YouTube</a>.</p>
-    </div>
-    <div class="gallery" id="gallery"></div>
-  </div>
-</section>
-
-<!-- ============ REQUIREMENTS ============ -->
-<section class="blk" id="requirements">
-  <div class="wrap">
-    <div class="head">
-      <div><small data-i18n="req_kicker">Before you start</small><h2 data-i18n="req_title">Requirements</h2></div>
-      <p data-i18n="req_sub">No game files are shared here. Both versions are made from your own Warzone Mobile 3.10 Lab .apks.</p>
-    </div>
-    <div class="seg" role="tablist">
-      <button type="button" class="on" id="seg-pc" onclick="seg('pc')" role="tab">PC (Windows)</button>
-      <button type="button" id="seg-android" onclick="seg('android')" role="tab">Android</button>
-    </div>
-    <div class="card">
-      <ul class="reqs" id="req-list"></ul>
-      <button class="btn go" type="button" id="req-go" onclick="openDl(curSeg)" style="display:inline-flex"></button>
-    </div>
-  </div>
-</section>
-
-<!-- ============ INSTALL + NOTES ============ -->
 <section class="blk" id="install">
   <div class="wrap">
-    <div class="head">
-      <div><small data-i18n="inst_kicker">Step by step</small><h2 data-i18n="inst_title">Install</h2></div>
-    </div>
-    <div class="install">
+    <div class="head"><small data-t="inst_k">No game files here · bring your own Lab .apks</small><h2 data-t="inst_t">Install</h2></div>
+    <div class="two">
       <div class="card">
         <div class="sub">PC · Windows</div>
-        <h3 data-i18n="inst_pc">Install on PC</h3>
+        <h3 data-t="pc">Install on PC</h3>
+        <ul class="needs" id="need-pc"></ul>
         <ol class="steps" id="steps-pc"></ol>
-        <div class="divider"></div>
-        <div class="sub">Android</div>
-        <h3 data-i18n="inst_and">Install on Android</h3>
-        <ol class="steps" id="steps-android"></ol>
+        <button class="btn go" type="button" onclick="openDl('pc')" data-t="get_pc">Download for PC</button>
       </div>
       <div class="card">
-        <div class="rel-head">
-          <div><div class="sub" data-i18n="notes_kicker">Patch notes</div><h3 style="margin:0" class="js-rel">WZM-RC53</h3></div>
-          <span id="rel-date"></span>
-        </div>
-        <ul class="notes-list" id="notes"></ul>
-        <a class="more" id="rel-link" href="https://github.com/Warzone-Mobile-Recompiled/wzm-releases/releases/latest" target="_blank" rel="noopener" data-i18n="notes_more">All notes on GitHub →</a>
-        <div class="note"><b>30s</b><span data-i18n="lock_note">The download links unlock after 30 seconds, so there is time to read the steps first.</span></div>
+        <div class="sub">Android</div>
+        <h3 data-t="and">Install on Android</h3>
+        <ul class="needs" id="need-and"></ul>
+        <ol class="steps" id="steps-and"></ol>
+        <button class="btn go" type="button" onclick="openDl('android')" data-t="get_and">Open the patcher</button>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="blk" id="notes">
+  <div class="wrap">
+    <div class="head"><small data-t="notes_k">Latest updates</small><h2 data-t="notes_t">Patch notes</h2></div>
+    <div class="two">
+      <div class="card">
+        <div class="rel"><div><div class="sub">PC · Windows</div><h3 class="js-pc">WZM-RC53</h3></div><span id="pc-date"></span></div>
+        <ul class="notes" id="notes-pc"></ul>
+        <a class="more" id="pc-link" href="https://github.com/Warzone-Mobile-Recompiled/wzm-releases/releases/latest" target="_blank" rel="noopener" data-t="all">All notes →</a>
+      </div>
+      <div class="card">
+        <div class="rel"><div><div class="sub">Android</div><h3 class="js-and">Build 202612111130</h3></div><span id="and-date"></span></div>
+        <ul class="notes caps" id="notes-and"></ul>
+        <a class="more" href="https://github.com/Warzone-Mobile-Recompiled/wzm-releases/releases/tag/android" target="_blank" rel="noopener" data-t="all">All notes →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="gameplay">
+  <div class="wrap">
+    <div class="head"><small data-t="gp_k">Recorded in the game</small><h2>Gameplay</h2></div>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/jNMMHxLnJ9A" title="Warzone Mobile Recompiled gameplay" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="gallery" id="gallery"></div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div>
-      <a class="brand" href="#home"><b>WZ</b><span>Warzone <i>Recomp</i></span></a>
-      <p data-i18n="foot">Community preservation project by the Warzone Mobile Recompiled team. Not affiliated with Activision. No game files are distributed; the game's content comes from its own servers.</p>
-    </div>
-    <div class="links">
-      <a class="chip-btn cf" href="https://buymeacoffee.com/wzmrecomp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-2h1.5a.5.5 0 0 0 0-1H17V9zM7 2.5c.8.9.8 2.1 0 3M10.5 2.5c.8.9.8 2.1 0 3M14 2.5c.8.9.8 2.1 0 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Buy Me a Coffee</span></a>
-      <a class="chip-btn" href="https://github.com/Warzone-Mobile-Recompiled/wzm-releases" target="_blank" rel="noopener">GitHub</a>
-      <a class="chip-btn dc" href="https://discord.gg/dMMKMASgf" target="_blank" rel="noopener">Discord</a>
+    <p data-t="foot">Community preservation project by the Warzone Mobile Recompiled team. Not affiliated with Activision. No game files are distributed; the game's content comes from its own servers.</p>
+    <div class="tools">
+      <a class="chip cf" href="https://buymeacoffee.com/wzmrecomp" target="_blank" rel="noopener">Buy Me a Coffee</a>
+      <a class="chip" href="https://github.com/Warzone-Mobile-Recompiled/wzm-releases" target="_blank" rel="noopener">GitHub</a>
+      <a class="chip dc" href="https://discord.gg/dMMKMASgf" target="_blank" rel="noopener">Discord</a>
     </div>
   </div>
 </footer>
 
-<!-- ============ DOWNLOAD DIALOG ============ -->
-<div class="ov" id="dl" role="dialog" aria-modal="true" aria-labelledby="dl-title">
+<div class="ov" id="dl" role="dialog" aria-modal="true" aria-labelledby="dl-title" onclick="if(event.target===this)closeDl()">
   <div class="dlg">
-    <div class="dlg-top">
-      <div><small id="dl-tag"></small><h3 id="dl-title"></h3></div>
-      <button class="x" type="button" onclick="closeDl()" aria-label="Close">✕</button>
-    </div>
+    <div class="dlg-top"><h3 id="dl-title"></h3><button class="x" type="button" onclick="closeDl()" aria-label="Close">✕</button></div>
     <div class="dlg-body">
-      <div class="sub" data-i18n="dl_need">You need</div>
-      <ul class="reqs" id="dl-req" style="margin-top:10px"></ul>
-      <div class="sub" data-i18n="dl_steps">Steps</div>
-      <ol class="steps" id="dl-steps" style="margin-top:12px"></ol>
-      <div class="lock">
-        <div class="lock-row"><span id="dl-status"></span><b id="dl-count">30s</b></div>
-        <div class="bar"><i id="dl-bar"></i></div>
-        <a class="dl locked" id="dl-main" href="#" target="_blank" rel="noopener"></a>
-        <a class="dl sec locked" id="dl-sec" href="#" target="_blank" rel="noopener"></a>
-        <p class="dl-note" id="dl-url"></p>
-      </div>
+      <ol class="steps" id="dl-steps"></ol>
+      <div class="lockrow"><span id="dl-status"></span><b id="dl-count">30s</b></div>
+      <div class="bar"><i id="dl-bar"></i></div>
+      <a class="dl locked" id="dl-main" target="_blank" rel="noopener"></a>
+      <a class="dl sec locked" id="dl-sec" target="_blank" rel="noopener"></a>
     </div>
   </div>
 </div>
 
-<!-- ============ LANGUAGE GATE ============ -->
-<div class="ov" id="gate" role="dialog" aria-modal="true">
-  <div class="dlg">
-    <div class="dlg-body">
-      <span class="kicker">Idioma · Language</span>
-      <h2>Warzone <span class="y">Recomp</span></h2>
-      <p>Elige tu idioma · Choose your language</p>
-      <div class="langs">
-        <button type="button" onclick="pickLang('es')"><b>ESPAÑOL</b><span>Entrar en español</span></button>
-        <button type="button" onclick="pickLang('en')"><b>ENGLISH</b><span>Enter in English</span></button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ============ LIGHTBOX ============ -->
 <div class="ov" id="lb" role="dialog" aria-modal="true" onclick="if(event.target===this)closeLb()">
   <div class="frame">
-    <button class="x c" type="button" onclick="closeLb()" aria-label="Close">✕</button>
     <img id="lb-img" src="" alt="">
-    <div class="cap"><div><h4 id="lb-cap"></h4><span id="lb-n"></span></div>
-      <div class="nav"><button class="x" type="button" onclick="lbGo(-1)" aria-label="Previous">‹</button><button class="x" type="button" onclick="lbGo(1)" aria-label="Next">›</button></div></div>
+    <div class="nav"><button class="x" type="button" onclick="lbGo(-1)" aria-label="Previous">‹</button><button class="x" type="button" onclick="lbGo(1)" aria-label="Next">›</button><button class="x" type="button" onclick="closeLb()" aria-label="Close">✕</button></div>
   </div>
 </div>
 
 <script>
+const REPO = "Warzone-Mobile-Recompiled/wzm-releases";
 const LINKS = {
-  releases: "https://github.com/Warzone-Mobile-Recompiled/wzm-releases/releases/latest",
-  patcher:  "https://warzone-mobile-recompiled.github.io/wzm-releases/android/",
-  sai:      "https://github.com/Aefyr/SAI/releases",
-  discord:  "https://discord.gg/dMMKMASgf"
+  pc: "https://github.com/" + REPO + "/releases/latest",
+  patcher: "https://warzone-mobile-recompiled.github.io/wzm-releases/android/",
+  sai: "https://github.com/Aefyr/SAI/releases",
+  discord: "https://discord.gg/dMMKMASgf"
 };
 const UNLOCK = 30;
-
-const SHOTS = [
-  {src:"img/verdansk.jpg", es:"Verdansk — Battle Royale",        en:"Verdansk — Battle Royale"},
-  {src:"img/rebirth.jpg",  es:"Rebirth Island — Resurgimiento",  en:"Rebirth Island — Resurgence"},
-  {src:"img/crash.png",    es:"Crash — Multijugador",            en:"Crash — Multiplayer"},
-  {src:"img/rust.png",     es:"Rust — Multijugador",             en:"Rust — Multiplayer"},
-  {src:"img/luxury.png",   es:"Luxury — Multijugador",           en:"Luxury — Multiplayer"}
-];
+const SHOTS = ["verdansk.jpg","rebirth.jpg","crash.png","rust.png","luxury.png"].map(f => "img/" + f);
 
 const T = {
 en: {
-  title:"Warzone Mobile Recompiled",
-  nav_home:"Home", nav_modes:"Modes", nav_gameplay:"Gameplay", nav_req:"Requirements", nav_install:"Install",
-  hero_kicker:"Recomp Mod · Windows PC &amp; Android",
-  hero_lead:"Warzone Mobile 3.10 kept alive: a native Windows port built from your own copy, and the same mod patched into the Android game. Offline matches with bots, multiplayer and Battle Royale, PC menus and settings, and online play.",
-  fact_own:"Bring your own .apks", fact_free:"Free · no game files here",
-  btn_pc:"Install on PC", btn_pc_sub:"Windows 10/11 · Vulkan GPU",
-  btn_and:"Install on Android", btn_and_sub:"Patcher in the browser · your Lab .apks + SAI",
-  btn_discord:"Join the Discord", btn_watch:"Watch gameplay",
-  support_short:"Support", support_long:"Support the project · Buy Me a Coffee",
-  card_tag:"Multiplayer · Crash", st_pc:"PC", st_and:"Android", st_lang:"Site",
-  modes_kicker:"Select mode", modes_title:"Game modes",
-  modes_sub:"Local matches with bots on every mode, or host and join games online.",
-  m1:"Jump from the C130, loot, call in your loadout and fight for the last circle against squads of bots.",
-  m2t:"Resurgence", m2:"Fast fights on Rebirth Island: as long as one squad member is alive, the others redeploy.",
-  m3k:"Classic maps", m3t:"Multiplayer", m3:"Team Deathmatch, Domination, Hardpoint and more on Shipment, Rust, Crash and the rest, with bots from Recruit to Realistic.",
-  gal_kicker:"In-game captures", gal_hint:"Click a screenshot to see it full size.",
-  vid_title:"Match recording · WZM 3.10",
-  vid_note:'Not playing here? <a href="https://youtu.be/jNMMHxLnJ9A" target="_blank" rel="noopener">Open it on YouTube</a>.',
-  req_kicker:"Before you start", req_title:"Requirements",
-  req_sub:"No game files are shared here. Both versions are made from your own Warzone Mobile 3.10 Lab .apks.",
-  inst_kicker:"Step by step", inst_title:"Install", inst_pc:"Install on PC", inst_and:"Install on Android",
-  notes_kicker:"Patch notes", notes_more:"All notes on GitHub →", notes_lang:"",
-  lock_note:"The download links unlock after 30 seconds, so there is time to read the steps first.",
+  nav_home:"Home", nav_install:"Install", nav_notes:"Patch notes",
+  kicker:"Recomp Mod · Windows PC &amp; Android",
+  lead:"Warzone Mobile 3.10 kept alive. Offline matches with bots, multiplayer and Battle Royale, PC menus and online play. Free, and made from your own copy of the game.",
+  pc:"Install on PC", and:"Install on Android", and_strip:"Patcher", support:"Support",
+  inst_k:"No game files here · bring your own Lab .apks", inst_t:"Install",
+  get_pc:"Download for PC", get_and:"Open the patcher",
+  notes_k:"Latest updates", notes_t:"Patch notes", all:"All notes →",
+  gp_k:"Recorded in the game",
   foot:"Community preservation project by the Warzone Mobile Recompiled team. Not affiliated with Activision. No game files are distributed; the game's content comes from its own servers.",
-  dl_need:"You need", dl_steps:"Steps",
-  dl_tag_pc:"PC · Windows", dl_tag_and:"Android",
-  wait:"Read the steps · links unlock in", ready:"Links unlocked",
-  lock_main:s=>`Locked · ${s}s`, lock_sec:s=>`Locked · ${s}s`,
-  go_pc:"▷ Open GitHub Releases ◁", go_pc2:"Join the Discord for help",
-  go_and:"▷ Open the patcher ◁", go_and2:"Get SAI (Split APKs Installer)",
-  pcReq:[
-    "<b>Windows 10 / 11</b>, 64-bit.",
-    "A graphics card with <b>Vulkan</b>.",
-    "About <b>10 GB</b> free for the install, plus about <b>16 GB</b> for the game content.",
-    "<b>Your own Warzone Mobile 3.10 Lab .apks</b>. The PC version is built from it on your PC.",
-    "Internet for the first install (compiler + game content). After that the game runs offline."
-  ],
-  andReq:[
-    "The phone or handheld you play the Lab mod on (<b>64-bit ARM</b>).",
-    "<b>Your own Warzone Mobile 3.10 Lab .apks</b> on that device.",
-    "<b>SAI</b> (Split APKs Installer) to install the patched .apks.",
-    "Free space for the game content, which the game downloads on its first start."
-  ],
-  pcSteps:[
-    'Download the newest <b>WZM-RCxx.zip</b> from <b>GitHub Releases</b> and unzip it anywhere (a drive with enough free space).',
-    'Start <b>WZM Launcher.exe</b>.',
-    'Drop your <b>.apks</b> onto the launcher (or press Browse), then press <b>Install</b>. It runs three steps and continues where it stopped:<ul><li>the compiler (about 1 GB, once);</li><li>building the game from your .apks (20–60 min, depending on the CPU);</li><li>the game content from the game\'s own servers.</li></ul>',
-    'Press <b>Play</b>. New releases show up in the launcher and install by themselves. In the game, <b>F10</b> opens the PC settings.'
-  ],
-  andSteps:[
-    'On the phone, open the <b>patcher</b> with the <b>Install on Android</b> button (the link unlocks after 30 seconds).',
-    '<b>PICK FILE(S)</b> → choose your Lab .apks (or select all of its .apk files).',
-    '<b>PATCH</b> adds the mod and signs it with your own key, kept in the browser. It takes a few minutes and everything stays on the phone.',
-    '<b>SAVE .APKS</b>, then open the file with <b>SAI</b> and install it. If the game is installed with another signature, uninstall it first (the game then downloads its content again).',
-    'Start the game: the <b>launcher</b> shows the patch notes, the mod status and <b>PLAY</b>. Mod updates come by themselves. Tip: <b>EXPORT KEY</b> in the patcher keeps your signing key for later APKs.'
-  ]
+  wait:"Read the steps · unlocks in", ready:"Unlocked", locked:s=>`🔒 ${s}s`,
+  go_pc:"Open GitHub Releases", go_pc2:"Help on Discord", go_and:"Open the patcher", go_and2:"Get SAI",
+  needPc:["Windows 10 / 11, 64-bit, with a <b>Vulkan</b> graphics card","About <b>10 GB</b> free + <b>16 GB</b> for the game content","<b>Your own Warzone Mobile 3.10 Lab .apks</b>"],
+  needAnd:["The <b>64-bit ARM</b> phone or handheld you play on","<b>Your own Warzone Mobile 3.10 Lab .apks</b>","<b>SAI</b> (Split APKs Installer)"],
+  pcSteps:["Download the newest <b>WZM-RCxx.zip</b> and unzip it.","Start <b>WZM Launcher.exe</b>, drop your <b>.apks</b> on it and press <b>Install</b> (20–60 min, it resumes if stopped).","Press <b>Play</b>. Updates install from the launcher; <b>F10</b> opens the PC settings."],
+  andSteps:["Open the <b>patcher</b> on the phone, <b>PICK FILE(S)</b> → your Lab .apks.","<b>PATCH</b>, then <b>SAVE .APKS</b> and install it with <b>SAI</b> (uninstall a game with another signature first).","Start the game and press <b>PLAY</b>. Mod updates come by themselves."]
 },
 es: {
-  title:"Warzone Mobile Recompiled",
-  nav_home:"Inicio", nav_modes:"Modos", nav_gameplay:"Gameplay", nav_req:"Requisitos", nav_install:"Instalación",
-  hero_kicker:"Recomp Mod · Windows PC y Android",
-  hero_lead:"Warzone Mobile 3.10 sigue vivo: un port nativo para Windows creado a partir de tu propia copia, y el mismo mod aplicado al juego de Android. Partidas sin conexión con bots, multijugador y Battle Royale, menús y ajustes de PC, y juego online.",
-  fact_own:"Usa tu propio .apks", fact_free:"Gratis · sin archivos del juego",
-  btn_pc:"Instalar en PC", btn_pc_sub:"Windows 10/11 · GPU Vulkan",
-  btn_and:"Instalar en Android", btn_and_sub:"Parcheador en el navegador · tu .apks Lab + SAI",
-  btn_discord:"Unirse al Discord", btn_watch:"Ver gameplay",
-  support_short:"Apoyar", support_long:"Apoya el proyecto · Buy Me a Coffee",
-  card_tag:"Multijugador · Crash", st_pc:"PC", st_and:"Android", st_lang:"Web",
-  modes_kicker:"Elige modo", modes_title:"Modos de juego",
-  modes_sub:"Partidas locales con bots en todos los modos, o crea y únete a partidas online.",
-  m1:"Salta desde el C130, saquea, pide tu equipamiento y lucha por el último círculo contra escuadras de bots.",
-  m2t:"Resurgimiento", m2:"Combates rápidos en Rebirth Island: mientras un miembro de tu escuadra siga vivo, los demás reaparecen.",
-  m3k:"Mapas clásicos", m3t:"Multijugador", m3:"Duelo por equipos, Dominio, Punto caliente y más en Shipment, Rust, Crash y el resto, con bots de Recluta a Realista.",
-  gal_kicker:"Capturas del juego", gal_hint:"Pulsa una captura para verla a tamaño completo.",
-  vid_title:"Grabación de partida · WZM 3.10",
-  vid_note:'¿No se reproduce aquí? <a href="https://youtu.be/jNMMHxLnJ9A" target="_blank" rel="noopener">Ábrelo en YouTube</a>.',
-  req_kicker:"Antes de empezar", req_title:"Requisitos",
-  req_sub:"Aquí no se comparten archivos del juego. Ambas versiones se crean a partir de tu propio .apks Lab de Warzone Mobile 3.10.",
-  inst_kicker:"Paso a paso", inst_title:"Instalación", inst_pc:"Instalar en PC", inst_and:"Instalar en Android",
-  notes_kicker:"Notas de la versión", notes_more:"Todas las notas en GitHub →", notes_lang:"Notas en inglés",
-  lock_note:"Los enlaces de descarga se desbloquean a los 30 segundos, para que primero leas los pasos.",
+  nav_home:"Inicio", nav_install:"Instalar", nav_notes:"Novedades",
+  kicker:"Recomp Mod · Windows PC y Android",
+  lead:"Warzone Mobile 3.10 sigue vivo. Partidas sin conexión con bots, multijugador y Battle Royale, menús de PC y juego online. Gratis, y creado a partir de tu propia copia del juego.",
+  pc:"Instalar en PC", and:"Instalar en Android", and_strip:"Parcheador", support:"Apoyar",
+  inst_k:"Aquí no hay archivos del juego · usa tu propio .apks Lab", inst_t:"Instalar",
+  get_pc:"Descargar para PC", get_and:"Abrir el parcheador",
+  notes_k:"Últimas actualizaciones · en inglés", notes_t:"Novedades", all:"Todas las notas →",
+  gp_k:"Grabado en el juego",
   foot:"Proyecto comunitario de preservación del equipo Warzone Mobile Recompiled. Sin relación con Activision. No se distribuyen archivos del juego; el contenido se descarga de los servidores del propio juego.",
-  dl_need:"Necesitas", dl_steps:"Pasos",
-  dl_tag_pc:"PC · Windows", dl_tag_and:"Android",
-  wait:"Lee los pasos · los enlaces se desbloquean en", ready:"Enlaces desbloqueados",
-  lock_main:s=>`Bloqueado · ${s}s`, lock_sec:s=>`Bloqueado · ${s}s`,
-  go_pc:"▷ Abrir GitHub Releases ◁", go_pc2:"Ayuda en el Discord",
-  go_and:"▷ Abrir el parcheador ◁", go_and2:"Descargar SAI (Split APKs Installer)",
-  pcReq:[
-    "<b>Windows 10 / 11</b> de 64 bits.",
-    "Una tarjeta gráfica con <b>Vulkan</b>.",
-    "Unos <b>10 GB</b> libres para la instalación, más unos <b>16 GB</b> para el contenido del juego.",
-    "<b>Tu propio .apks Lab de Warzone Mobile 3.10</b>. La versión de PC se crea a partir de él en tu PC.",
-    "Internet para la primera instalación (compilador + contenido). Después el juego funciona sin conexión."
-  ],
-  andReq:[
-    "El móvil o consola portátil en el que juegas el mod Lab (<b>ARM de 64 bits</b>).",
-    "<b>Tu propio .apks Lab de Warzone Mobile 3.10</b> en ese dispositivo.",
-    "<b>SAI</b> (Split APKs Installer) para instalar el .apks parcheado.",
-    "Espacio libre para el contenido, que el juego descarga al iniciarse por primera vez."
-  ],
-  pcSteps:[
-    'Descarga el <b>WZM-RCxx.zip</b> más reciente desde <b>GitHub Releases</b> y descomprímelo donde quieras (en una unidad con espacio suficiente).',
-    'Inicia <b>WZM Launcher.exe</b>.',
-    'Arrastra tu <b>.apks</b> al launcher (o pulsa Browse) y luego <b>Install</b>. Son tres pasos y continúa donde se quedó:<ul><li>el compilador (≈1 GB, una sola vez);</li><li>la compilación del juego a partir de tu .apks (20–60 min según la CPU);</li><li>el contenido desde los servidores del propio juego.</li></ul>',
-    'Pulsa <b>Play</b>. Las nuevas versiones aparecen en el launcher y se instalan solas. En el juego, <b>F10</b> abre los ajustes de PC.'
-  ],
-  andSteps:[
-    'En el móvil, abre el <b>parcheador</b> con el botón <b>Instalar en Android</b> (el enlace se desbloquea a los 30 segundos).',
-    '<b>PICK FILE(S)</b> → elige tu .apks Lab (o selecciona todos sus archivos .apk).',
-    '<b>PATCH</b> añade el mod y lo firma con tu propia clave, guardada en el navegador. Tarda unos minutos y todo se queda en el móvil.',
-    '<b>SAVE .APKS</b>, después abre el archivo con <b>SAI</b> e instálalo. Si el juego está instalado con otra firma, desinstálalo antes (el juego vuelve a descargar su contenido).',
-    'Inicia el juego: el <b>launcher</b> muestra las notas, el estado del mod y <b>PLAY</b>. Las actualizaciones del mod llegan solas. Consejo: <b>EXPORT KEY</b> en el parcheador guarda tu clave para futuros APK.'
-  ]
+  wait:"Lee los pasos · se desbloquea en", ready:"Desbloqueado", locked:s=>`🔒 ${s}s`,
+  go_pc:"Abrir GitHub Releases", go_pc2:"Ayuda en Discord", go_and:"Abrir el parcheador", go_and2:"Descargar SAI",
+  needPc:["Windows 10 / 11 de 64 bits con gráfica <b>Vulkan</b>","Unos <b>10 GB</b> libres + <b>16 GB</b> para el contenido","<b>Tu propio .apks Lab de Warzone Mobile 3.10</b>"],
+  needAnd:["El móvil o portátil <b>ARM de 64 bits</b> en el que juegas","<b>Tu propio .apks Lab de Warzone Mobile 3.10</b>","<b>SAI</b> (Split APKs Installer)"],
+  pcSteps:["Descarga el <b>WZM-RCxx.zip</b> más reciente y descomprímelo.","Inicia <b>WZM Launcher.exe</b>, arrastra tu <b>.apks</b> y pulsa <b>Install</b> (20–60 min, continúa si se interrumpe).","Pulsa <b>Play</b>. Las actualizaciones llegan por el launcher; <b>F10</b> abre los ajustes de PC."],
+  andSteps:["Abre el <b>parcheador</b> en el móvil, <b>PICK FILE(S)</b> → tu .apks Lab.","<b>PATCH</b>, después <b>SAVE .APKS</b> e instálalo con <b>SAI</b> (antes desinstala un juego con otra firma).","Inicia el juego y pulsa <b>PLAY</b>. Las actualizaciones del mod llegan solas."]
 }};
 
-let lang = "en", curSeg = "pc", dlTimer = null, lbIdx = 0, release = null;
-const $ = id => document.getElementById(id);
-const store = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-
-function applyLang(l){
-  lang = l; const d = T[l];
-  document.documentElement.lang = l;
-  document.title = d.title;
-  $("langBtn").textContent = l === "es" ? "ES" : "EN";
-  document.querySelectorAll("[data-i18n]").forEach(el => { const v = d[el.dataset.i18n]; if (typeof v === "string") el.innerHTML = v; });
-  $("steps-pc").innerHTML = d.pcSteps.map(s => `<li>${s}</li>`).join("");
-  $("steps-android").innerHTML = d.andSteps.map(s => `<li>${s}</li>`).join("");
-  seg(curSeg); renderGallery(); renderNotes();
-}
-
-function seg(p){
-  curSeg = p; const d = T[lang];
-  $("seg-pc").classList.toggle("on", p === "pc");
-  $("seg-android").classList.toggle("on", p === "android");
-  $("req-list").innerHTML = (p === "pc" ? d.pcReq : d.andReq).map(r => `<li>${r}</li>`).join("");
-  $("req-go").textContent = p === "pc" ? d.btn_pc : d.btn_and;
-}
-
-function renderGallery(){
-  $("gallery").innerHTML = SHOTS.map((s,i) =>
-    `<button class="shot-btn" type="button" onclick="openLb(${i})"><img src="${s.src}" alt="${s[lang]}"><span>${s[lang]}</span></button>`).join("");
-}
-
-/* ---- latest PC release from GitHub (fallback: RC53 highlights) ---- */
-const FALLBACK = {name:"WZM-RC53", date:"2026-12-11", url:LINKS.releases, items:[
+/* patch notes: fallbacks, replaced by the live GitHub releases */
+let pcRel = {name:"WZM-RC53", date:"2026-12-11", url:LINKS.pc, items:[
   "NEW: FSR 4 in the graphics settings (ENGINE UPSCALER = FSR 4). AMD cards get FSR 4, other cards FSR 3.1.",
   "NEW: FRAME GENERATION on PC (DISPLAY, under V-SYNC): about twice the frames on screen.",
   "FIX: Intel graphics (e.g. UHD 730) closed with DEV ERROR 12157 right after Play.",
-  "NEW: ONLINE: the host can set MAX PLAYERS (2 to 12) and KICK players.",
-  "CHANGE: Battle Royale drop: you land where you jump from the plane or helicopter."
-]};
-function parseNotes(body){
+  "NEW: ONLINE: the host can set MAX PLAYERS (2 to 12) and KICK players."]};
+let andRel = {build:"202612111130", items:[
+  "NEW: PERFORMANCE OVERLAY (SETTINGS > DISPLAY), LIKE ON PC.",
+  "NEW: THE GAME RESTARTS ITSELF 5 SECONDS AFTER A MOD UPDATE HAS DOWNLOADED OR A CLASSIC MAP WAS INSTALLED OR REMOVED.",
+  "CHANGE: REALISTIC AND BATTLE ROYALE BOTS FIGHT MORE LIKE PLAYERS.",
+  "FIX: FRAME GENERATION AND THE HEAT GUARD TOGETHER: THE GAME KEEPS RENDERING AT LEAST 30 FPS (60 SHOWN) WHILE THE HEAT GUARD IS ON."]};
+
+let lang = "en", dlTimer = null, lbIdx = 0;
+const $ = id => document.getElementById(id);
+const store = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const li = a => a.map(x => `<li>${x}</li>`).join("");
+
+function setLang(l){
+  lang = l; store.set("wzm_lang", l);
+  const d = T[l];
+  document.documentElement.lang = l;
+  $("langBtn").textContent = l === "es" ? "EN" : "ES";
+  document.querySelectorAll("[data-t]").forEach(el => { const v = d[el.dataset.t]; if (typeof v === "string") el.innerHTML = v; });
+  $("need-pc").innerHTML = li(d.needPc); $("need-and").innerHTML = li(d.needAnd);
+  $("steps-pc").innerHTML = li(d.pcSteps); $("steps-and").innerHTML = li(d.andSteps);
+  renderNotes();
+}
+
+/* ---- notes ---- */
+function bullets(body, startRe){
   const lines = (body || "").replace(/\r/g,"").split("\n");
-  let i = lines.findIndex(l => /^this build/i.test(l.trim()));
-  if (i < 0) return [];
+  let i = startRe ? lines.findIndex(l => startRe.test(l.trim())) : -1;
+  if (startRe && i < 0) return [];
   const out = [];
   for (i++; i < lines.length; i++){
     const l = lines[i];
     if (/^- /.test(l)) out.push(l.slice(2).trim());
     else if (/^\s+\S/.test(l) && out.length) out[out.length-1] += " " + l.trim();
-    else if (l.trim() === "") { if (out.length) continue; }
-    else break;
+    else if (!l.trim()) { if (!out.length) continue; if (/^- /.test(lines[i+1] || "")) continue; break; }
+    else if (out.length) break;
   }
   return out;
 }
-function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function short(s){
-  const m = s.match(/^(.{40,220}?[.!?])\s/); return m ? m[1] : (s.length > 230 ? s.slice(0,227)+"…" : s);
-}
-function renderNotes(){
-  const r = release || FALLBACK;
-  document.querySelectorAll(".js-rel").forEach(el => el.textContent = r.name);
-  const dt = new Date(r.date);
-  $("rel-date").textContent = isNaN(dt) ? "" : dt.toLocaleDateString(lang === "es" ? "es-ES" : "en-GB", {day:"numeric",month:"short",year:"numeric"}) + (T[lang].notes_lang ? " · " + T[lang].notes_lang : "");
-  $("rel-link").href = r.url;
-  $("notes").innerHTML = r.items.slice(0,6).map(t => {
+function short(s){ const m = s.match(/^(.{30,200}?[.!?])\s/); return m ? m[1] : (s.length > 210 ? s.slice(0,207) + "…" : s); }
+function noteItems(items){
+  return items.slice(0,5).map(t => {
     const m = t.match(/^(NEW|FIX|CHANGE)\s*:\s*/i);
-    const tag = m ? `<span class="ntag ${m[1].toLowerCase()}">${m[1].toUpperCase()}</span>` : "";
+    const tag = m ? `<span class="tag ${m[1].toLowerCase()}">${m[1].toUpperCase()}</span>` : "";
     return `<li>${tag}${esc(short(m ? t.slice(m[0].length) : t))}</li>`;
   }).join("");
 }
-async function loadRelease(){
+function fmtDate(d){ return isNaN(d) ? "" : d.toLocaleDateString(lang === "es" ? "es-ES" : "en-GB", {day:"numeric", month:"short", year:"numeric"}); }
+function buildDate(b){ const m = /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/.exec(b || ""); return m ? new Date(+m[1], m[2]-1, +m[3], +m[4], +m[5]) : new Date(NaN); }
+function renderNotes(){
+  document.querySelectorAll(".js-pc").forEach(e => e.textContent = pcRel.name);
+  document.querySelectorAll(".js-and").forEach(e => e.textContent = "Build " + andRel.build);
+  $("pc-date").textContent = fmtDate(new Date(pcRel.date));
+  $("and-date").textContent = fmtDate(buildDate(andRel.build));
+  $("pc-link").href = pcRel.url;
+  $("notes-pc").innerHTML = noteItems(pcRel.items);
+  $("notes-and").innerHTML = noteItems(andRel.items);
+}
+async function gh(path){ const r = await fetch("https://api.github.com/repos/" + REPO + path, {headers:{Accept:"application/vnd.github+json"}}); if (!r.ok) throw 0; return r.json(); }
+async function loadNotes(){
   try{
-    const res = await fetch("https://api.github.com/repos/Warzone-Mobile-Recompiled/wzm-releases/releases?per_page=10", {headers:{Accept:"application/vnd.github+json"}});
-    if (!res.ok) return;
-    const list = await res.json();
+    const list = await gh("/releases?per_page=10");
     const pc = list.find(x => /^WZM-RC/i.test(x.tag_name) && !x.draft && !x.prerelease);
-    if (!pc) return;
-    const items = parseNotes(pc.body);
-    release = {name: pc.name || pc.tag_name, date: pc.published_at, url: pc.html_url, items: items.length ? items : FALLBACK.items};
-    LINKS.releases = pc.html_url;
-    renderNotes();
+    if (pc){ const it = bullets(pc.body, /^this build/i); pcRel = {name: pc.name || pc.tag_name, date: pc.published_at, url: pc.html_url, items: it.length ? it : pcRel.items}; LINKS.pc = pc.html_url; }
   }catch(e){}
+  try{
+    const a = await gh("/releases/tags/android");
+    const b = /Build\s+(\d{12})/i.exec(a.body || "");
+    const it = bullets(a.body, null);
+    if (b && it.length) andRel = {build: b[1], items: it};
+  }catch(e){}
+  renderNotes();
 }
 
 /* ---- download dialog with 30 s lock ---- */
 function openDl(p){
   const d = T[lang], pc = p === "pc";
-  $("dl-tag").textContent = pc ? d.dl_tag_pc : d.dl_tag_and;
-  $("dl-title").textContent = pc ? d.btn_pc : d.btn_and;
-  $("dl-req").innerHTML = (pc ? d.pcReq : d.andReq).map(r => `<li>${r}</li>`).join("");
-  $("dl-steps").innerHTML = (pc ? d.pcSteps : d.andSteps).map(s => `<li>${s}</li>`).join("");
+  $("dl-title").textContent = pc ? d.pc : d.and;
+  $("dl-steps").innerHTML = li(pc ? d.pcSteps : d.andSteps);
   const main = $("dl-main"), sec = $("dl-sec");
-  const mainUrl = pc ? LINKS.releases : LINKS.patcher, secUrl = pc ? LINKS.discord : LINKS.sai;
   let left = UNLOCK;
-  const lockUI = () => {
+  const tick = () => {
     $("dl-status").textContent = d.wait; $("dl-count").textContent = left + "s";
-    $("dl-bar").style.width = ((UNLOCK-left)/UNLOCK*100) + "%";
-    main.className = "dl locked"; main.removeAttribute("href"); main.textContent = "🔒 " + d.lock_main(left);
-    sec.className = "dl sec locked"; sec.removeAttribute("href"); sec.textContent = "🔒 " + d.lock_sec(left);
-    $("dl-url").textContent = "";
+    $("dl-bar").style.width = ((UNLOCK - left) / UNLOCK * 100) + "%";
+    for (const a of [main, sec]) { a.className = a === sec ? "dl sec locked" : "dl locked"; a.removeAttribute("href"); a.textContent = d.locked(left); }
   };
-  lockUI();
+  tick();
   $("dl").classList.add("open"); document.body.style.overflow = "hidden";
-  $("dl").querySelector(".dlg").scrollTop = 0;
   clearInterval(dlTimer);
   dlTimer = setInterval(() => {
-    left--;
-    if (left > 0) return lockUI();
+    if (--left > 0) return tick();
     clearInterval(dlTimer);
-    $("dl-status").textContent = d.ready; $("dl-count").textContent = "OK";
-    $("dl-bar").style.width = "100%";
-    main.className = "dl ready"; main.href = mainUrl; main.textContent = pc ? d.go_pc : d.go_and;
-    sec.className = "dl sec ready"; sec.href = secUrl; sec.textContent = pc ? d.go_pc2 : d.go_and2;
-    $("dl-url").textContent = mainUrl;
+    $("dl-status").textContent = d.ready; $("dl-count").textContent = "OK"; $("dl-bar").style.width = "100%";
+    main.className = "dl ready"; main.href = pc ? LINKS.pc : LINKS.patcher; main.textContent = "▷ " + (pc ? d.go_pc : d.go_and) + " ◁";
+    sec.className = "dl ready sec"; sec.href = pc ? LINKS.discord : LINKS.sai; sec.textContent = pc ? d.go_pc2 : d.go_and2;
   }, 1000);
 }
 function closeDl(){ clearInterval(dlTimer); $("dl").classList.remove("open"); document.body.style.overflow = ""; }
-$("dl").addEventListener("click", e => { if (e.target.id === "dl") closeDl(); });
 
-/* ---- language gate ---- */
-function openGate(){ $("gate").classList.add("open"); }
-function pickLang(l){ store.set("wzm_lang", l); applyLang(l); $("gate").classList.remove("open"); }
-
-/* ---- lightbox ---- */
-function openLb(i){ lbIdx = i; lbShow(); $("lb").classList.add("open"); document.body.style.overflow = "hidden"; }
+/* ---- gallery ---- */
+$("gallery").innerHTML = SHOTS.map((s,i) => `<button class="shot" type="button" onclick="openLb(${i})"><img src="${s}" alt="Screenshot ${i+1}"></button>`).join("");
+function openLb(i){ lbIdx = i; $("lb-img").src = SHOTS[i]; $("lb").classList.add("open"); document.body.style.overflow = "hidden"; }
 function closeLb(){ $("lb").classList.remove("open"); document.body.style.overflow = ""; }
-function lbGo(n){ lbIdx = (lbIdx + n + SHOTS.length) % SHOTS.length; lbShow(); }
-function lbShow(){ const s = SHOTS[lbIdx]; $("lb-img").src = s.src; $("lb-img").alt = s[lang]; $("lb-cap").textContent = s[lang]; $("lb-n").textContent = `${lbIdx+1} / ${SHOTS.length}`; }
-
+function lbGo(n){ lbIdx = (lbIdx + n + SHOTS.length) % SHOTS.length; $("lb-img").src = SHOTS[lbIdx]; }
 document.addEventListener("keydown", e => {
   if ($("lb").classList.contains("open")) { if (e.key === "Escape") closeLb(); if (e.key === "ArrowRight") lbGo(1); if (e.key === "ArrowLeft") lbGo(-1); }
-  else if ($("dl").classList.contains("open") && e.key === "Escape") closeDl();
-  else if ($("gate").classList.contains("open") && e.key === "Escape" && store.get("wzm_lang")) $("gate").classList.remove("open");
+  else if (e.key === "Escape" && $("dl").classList.contains("open")) closeDl();
 });
 
-/* ---- active tab follows the scroll ---- */
-const secs = ["home","modes","gameplay","requirements","install"].map(id => $(id));
-const tabLinks = [...document.querySelectorAll("#tabs a")];
+/* ---- active tab ---- */
+const secs = ["home","install","notes","gameplay"].map($);
+const tabs = [...document.querySelectorAll("#tabs a")];
 function markTab(){
-  let cur = secs[0].id;
-  for (const s of secs) if (s.getBoundingClientRect().top < 140) cur = s.id;
-  if (innerHeight + scrollY >= document.body.scrollHeight - 4) cur = secs[secs.length-1].id;
-  tabLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
+  let cur = "home";
+  for (const s of secs) if (s.getBoundingClientRect().top < 150) cur = s.id;
+  if (innerHeight + scrollY >= document.body.scrollHeight - 4) cur = "gameplay";
+  tabs.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + cur));
 }
 addEventListener("scroll", markTab, {passive:true});
 
-/* ---- start ---- */
-const saved = store.get("wzm_lang");
-applyLang(saved || ((navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en"));
-if (!saved) openGate();
+setLang(store.get("wzm_lang") || ((navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en"));
 markTab();
-loadRelease();
+loadNotes();
 </script>
 </body>
 </html>

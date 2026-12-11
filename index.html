@@ -168,7 +168,7 @@ footer .tools{flex-wrap:wrap}
       <a href="#gameplay">Gameplay</a>
     </nav>
     <div class="tools">
-      <button class="chip" id="langBtn" type="button" onclick="setLang(lang==='es'?'en':'es')" title="Español / English">ES</button>
+      <button class="chip" id="langBtn" type="button" onclick="toggleLang()" title="Español / English">ES</button>
       <a class="chip cf" href="https://buymeacoffee.com/wzmrecomp" target="_blank" rel="noopener" title="Buy Me a Coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-2h1.5a.5.5 0 0 0 0-1H17V9z"/></svg><span class="lbl" data-t="support">Support</span></a>
       <a class="chip dc" href="https://discord.gg/dMMKMASgf" target="_blank" rel="noopener" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52c-.21.38-.44.86-.6 1.25a18.3 18.3 0 0 0-5.49 0c-.16-.39-.4-.87-.62-1.250a19.7 19.7 0 0 0-4.88 1.52C.53 9.05-.32 13.58.1 18.06a19.9 19.9 0 0 0 6.03 3.09c.46-.63.87-1.3 1.23-2a13 13 0 0 1-1.88-.9l.37-.3c3.93 1.8 8.18 1.8 12.06 0l.37.3c-.6.35-1.22.65-1.88.9.36.7.78 1.36 1.23 2a19.8 19.8 0 0 0 6.04-3.09c.5-5.18-.84-9.67-3.55-13.69zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42 2.18 1.1 2.16 2.42c0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.09-2.15-2.42s.95-2.42 2.15-2.42 2.18 1.1 2.16 2.42c0 1.33-.95 2.42-2.16 2.42z"/></svg><span class="lbl">Discord</span></a>
     </div>
@@ -355,6 +355,8 @@ function setLang(l){
   $("steps-pc").innerHTML = li(d.pcSteps); $("steps-and").innerHTML = li(d.andSteps);
   renderNotes();
 }
+
+function toggleLang(){ setLang(lang === "es" ? "en" : "es"); }
 
 /* ---- notes ---- */
 function bullets(body, startRe){

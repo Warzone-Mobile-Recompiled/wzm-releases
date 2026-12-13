@@ -1,0 +1,8 @@
+{
+ "build": 202612131834,
+ "version": "WZM-Linux-RC1",
+ "zip": "https://github.com/Warzone-Mobile-Recompiled/wzm-releases/releases/download/WZM-Linux-RC1/WZM-Linux-RC1.zip",
+ "size": 64588041,
+ "sha256": "e1c60f12f9808cfa4e161e8f54ead37c63ce8c67299e2319740ce6bf311b5a43",
+ "release": "https://github.com/Warzone-Mobile-Recompiled/wzm-releases/releases/tag/WZM-Linux-RC1"
+}

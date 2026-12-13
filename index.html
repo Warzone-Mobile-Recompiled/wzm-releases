@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Warzone Mobile Recompiled</title>
-<meta name="description" content="Warzone Mobile 3.10 with the Recomp Mod: native Windows PC port and patched Android build. No game files distributed.">
+<meta name="description" content="Warzone Mobile 3.10 with the Recomp Mod: native Windows PC and Linux port and patched Android build. No game files distributed.">
 <meta name="theme-color" content="#0b0b0b">
 <style>
 @font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format("woff2")}
@@ -95,6 +95,10 @@ h3{margin:0 0 14px;font:700 26px/1.1 var(--cond);text-transform:uppercase;letter
 .sub{color:var(--y);font:700 14px var(--cond);letter-spacing:.2em;text-transform:uppercase;margin:0 0 8px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media (max-width:900px){.two{grid-template-columns:1fr}}
+.two.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1100px){.two.three{grid-template-columns:1fr}}
+.play.lx .face small{color:var(--y)}
+.play.lx .strip .beta{color:var(--y)}
 .card{background:var(--card);border-left:5px solid var(--y);padding:24px 26px;display:flex;flex-direction:column}
 .needs{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:7px;color:#d3d3d6;font-size:15px}
 .needs li{position:relative;padding-left:20px}
@@ -179,7 +183,7 @@ footer .tools{flex-wrap:wrap}
 <section class="hero" id="home">
   <div class="hero-bg"></div>
   <div class="wrap">
-    <span class="kicker" data-t="kicker">Recomp Mod · Windows PC &amp; Android</span>
+    <span class="kicker" data-t="kicker">Recomp Mod · Windows PC, Linux &amp; Android</span>
     <h1>Warzone Mobile <span>Recompiled</span></h1>
     <p class="lead" data-t="lead">Warzone Mobile 3.10 kept alive. Offline matches with bots, multiplayer and Battle Royale, PC menus and online play. Free, and made from your own copy of the game.</p>
     <div class="cta">
@@ -190,6 +194,10 @@ footer .tools{flex-wrap:wrap}
       <button class="play alt" type="button" onclick="openDl('android')">
         <span class="face"><small>▷</small><span data-t="and">Install on Android</span><small>◁</small></span>
         <span class="strip"><span data-t="and_strip">Patcher</span> · <span class="js-and">Build 202612111130</span></span>
+      </button>
+      <button class="play alt lx" type="button" onclick="openDl('linux')">
+        <span class="face"><small>▷</small><span data-t="lx">Install on Linux</span><small>◁</small></span>
+        <span class="strip"><span class="js-lx">Test build</span> · <span class="beta" data-t="lx_strip">Native · Vulkan</span></span>
       </button>
       <div class="row">
         <a class="btn dc" href="https://discord.gg/dMMKMASgf" target="_blank" rel="noopener">Discord</a>
@@ -203,7 +211,7 @@ footer .tools{flex-wrap:wrap}
 <section class="blk" id="install">
   <div class="wrap">
     <div class="head"><small data-t="inst_k">No game files here · bring your own Lab .apks</small><h2 data-t="inst_t">Install</h2></div>
-    <div class="two">
+    <div class="two three">
       <div class="card">
         <div class="sub">PC · Windows</div>
         <h3 data-t="pc">Install on PC</h3>
@@ -218,6 +226,13 @@ footer .tools{flex-wrap:wrap}
         <ol class="steps" id="steps-and"></ol>
         <button class="btn go" type="button" onclick="openDl('android')" data-t="get_and">Open the patcher</button>
       </div>
+      <div class="card">
+        <div class="sub" data-t="lx_sub">Linux · test build</div>
+        <h3 data-t="lx">Install on Linux</h3>
+        <ul class="needs" id="need-lx"></ul>
+        <ol class="steps" id="steps-lx"></ol>
+        <button class="btn go" type="button" onclick="openDl('linux')" data-t="get_lx">Download for Linux</button>
+      </div>
     </div>
   </div>
 </section>
@@ -225,7 +240,7 @@ footer .tools{flex-wrap:wrap}
 <section class="blk" id="notes">
   <div class="wrap">
     <div class="head"><small data-t="notes_k">Latest updates</small><h2 data-t="notes_t">Patch notes</h2></div>
-    <div class="two">
+    <div class="two three">
       <div class="card">
         <div class="rel"><div><div class="sub">PC · Windows</div><h3 class="js-pc">WZM-RC53</h3></div><span id="pc-date"></span></div>
         <ul class="notes" id="notes-pc"></ul>
@@ -235,6 +250,11 @@ footer .tools{flex-wrap:wrap}
         <div class="rel"><div><div class="sub">Android</div><h3 class="js-and">Build 202612111130</h3></div><span id="and-date"></span></div>
         <ul class="notes caps" id="notes-and"></ul>
         <a class="more" href="https://github.com/Warzone-Mobile-Recompiled/wzm-releases/releases/tag/android" target="_blank" rel="noopener" data-t="all">All notes →</a>
+      </div>
+      <div class="card">
+        <div class="rel"><div><div class="sub" data-t="lx_sub">Linux · test build</div><h3 class="js-lx">Test build</h3></div><span id="lx-date"></span></div>
+        <ul class="notes" id="notes-lx"></ul>
+        <a class="more" id="lx-link" href="https://github.com/Warzone-Mobile-Recompiled/wzm-releases/releases" target="_blank" rel="noopener" data-t="all">All notes →</a>
       </div>
     </div>
   </div>
@@ -284,6 +304,7 @@ footer .tools{flex-wrap:wrap}
 const REPO = "Warzone-Mobile-Recompiled/wzm-releases";
 const LINKS = {
   pc: "https://github.com/" + REPO + "/releases/latest",
+  linux: "https://github.com/" + REPO + "/releases",
   patcher: "https://warzone-mobile-recompiled.github.io/wzm-releases/android/",
   sai: "https://github.com/Aefyr/SAI/releases",
   discord: "https://discord.gg/dMMKMASgf"
@@ -294,7 +315,11 @@ const SHOTS = ["verdansk.jpg","rebirth.jpg","crash.png","rust.png","luxury.png"]
 const T = {
 en: {
   nav_home:"Home", nav_install:"Install", nav_notes:"Patch notes",
-  kicker:"Recomp Mod · Windows PC &amp; Android",
+  kicker:"Recomp Mod · Windows PC, Linux &amp; Android",
+  lx:"Install on Linux", lx_strip:"Native · Vulkan", lx_sub:"Linux · test build", get_lx:"Download for Linux",
+  go_lx:"Open the Linux release", lx_none:"Test build", lx_soon:"The first Linux test build is on its way. Ask in Discord (#install-linux) to try it early.",
+  needLx:["64-bit x86 Linux, CPU with AVX2 (Intel Haswell / AMD Zen or newer) and a <b>Vulkan</b> driver","<b>clang, llvm, lld, SDL2</b> dev files and <b>python3-tk</b> (the package's <b>linux_check.py</b> prints the command)","About <b>8 GB</b> free + <b>12 GB</b> for the game content · <b>Your own Warzone Mobile 3.10 Lab .apks</b>"],
+  lxSteps:["Download the newest <b>WZM-RCxx-Linux.zip</b> and unpack it.","Run <b>bash wzm-launcher.sh</b>, browse to your <b>.apks</b> and press <b>Install / rebuild</b> (20–60 min).","Press <b>Play</b>. Updates come through the launcher. More in <b>README-linux.md</b> and #install-linux on Discord."],
   lead:"Warzone Mobile 3.10 kept alive. Offline matches with bots, multiplayer and Battle Royale, PC menus and online play. Free, and made from your own copy of the game.",
   pc:"Install on PC", and:"Install on Android", and_strip:"Patcher", support:"Support",
   inst_k:"No game files here · bring your own Lab .apks", inst_t:"Install",
@@ -311,7 +336,11 @@ en: {
 },
 es: {
   nav_home:"Inicio", nav_install:"Instalar", nav_notes:"Novedades",
-  kicker:"Recomp Mod · Windows PC y Android",
+  kicker:"Recomp Mod · Windows PC, Linux y Android",
+  lx:"Instalar en Linux", lx_strip:"Nativo · Vulkan", lx_sub:"Linux · versión de prueba", get_lx:"Descargar para Linux",
+  go_lx:"Abrir la versión de Linux", lx_none:"Versión de prueba", lx_soon:"La primera versión de prueba para Linux está en camino. Pregunta en Discord (#install-linux) para probarla antes.",
+  needLx:["Linux x86 de 64 bits, CPU con AVX2 (Intel Haswell / AMD Zen o más nueva) y driver <b>Vulkan</b>","<b>clang, llvm, lld, SDL2</b> (archivos de desarrollo) y <b>python3-tk</b> (<b>linux_check.py</b> del paquete muestra el comando)","Unos <b>8 GB</b> libres + <b>12 GB</b> para el contenido · <b>Tu propio .apks Lab de Warzone Mobile 3.10</b>"],
+  lxSteps:["Descarga el <b>WZM-RCxx-Linux.zip</b> más reciente y descomprímelo.","Ejecuta <b>bash wzm-launcher.sh</b>, elige tu <b>.apks</b> y pulsa <b>Install / rebuild</b> (20–60 min).","Pulsa <b>Play</b>. Las actualizaciones llegan por el launcher. Más en <b>README-linux.md</b> y #install-linux en Discord."],
   lead:"Warzone Mobile 3.10 sigue vivo. Partidas sin conexión con bots, multijugador y Battle Royale, menús de PC y juego online. Gratis, y creado a partir de tu propia copia del juego.",
   pc:"Instalar en PC", and:"Instalar en Android", and_strip:"Parcheador", support:"Apoyar",
   inst_k:"Aquí no hay archivos del juego · usa tu propio .apks Lab", inst_t:"Instalar",
@@ -339,6 +368,8 @@ let andRel = {build:"202612111130", items:[
   "CHANGE: REALISTIC AND BATTLE ROYALE BOTS FIGHT MORE LIKE PLAYERS.",
   "FIX: FRAME GENERATION AND THE HEAT GUARD TOGETHER: THE GAME KEEPS RENDERING AT LEAST 30 FPS (60 SHOWN) WHILE THE HEAT GUARD IS ON."]};
 
+let lxRel = null; /* newest release whose tag contains "linux" (none published yet) */
+
 let lang = "en", dlTimer = null, lbIdx = 0;
 const $ = id => document.getElementById(id);
 const store = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
@@ -353,6 +384,7 @@ function setLang(l){
   document.querySelectorAll("[data-t]").forEach(el => { const v = d[el.dataset.t]; if (typeof v === "string") el.innerHTML = v; });
   $("need-pc").innerHTML = li(d.needPc); $("need-and").innerHTML = li(d.needAnd);
   $("steps-pc").innerHTML = li(d.pcSteps); $("steps-and").innerHTML = li(d.andSteps);
+  $("need-lx").innerHTML = li(d.needLx); $("steps-lx").innerHTML = li(d.lxSteps);
   renderNotes();
 }
 
@@ -391,12 +423,19 @@ function renderNotes(){
   $("pc-link").href = pcRel.url;
   $("notes-pc").innerHTML = noteItems(pcRel.items);
   $("notes-and").innerHTML = noteItems(andRel.items);
+  const d = T[lang];
+  document.querySelectorAll(".js-lx").forEach(e => e.textContent = lxRel ? lxRel.name : d.lx_none);
+  $("lx-date").textContent = lxRel ? fmtDate(new Date(lxRel.date)) : "";
+  $("lx-link").href = lxRel ? lxRel.url : LINKS.linux;
+  $("notes-lx").innerHTML = lxRel ? noteItems(lxRel.items) : `<li>${esc(d.lx_soon)}</li>`;
 }
 async function gh(path){ const r = await fetch("https://api.github.com/repos/" + REPO + path, {headers:{Accept:"application/vnd.github+json"}}); if (!r.ok) throw 0; return r.json(); }
 async function loadNotes(){
   try{
-    const list = await gh("/releases?per_page=10");
-    const pc = list.find(x => /^WZM-RC/i.test(x.tag_name) && !x.draft && !x.prerelease);
+    const list = await gh("/releases?per_page=30");
+    const pc = list.find(x => /^WZM-RC/i.test(x.tag_name) && !/linux/i.test(x.tag_name) && !x.draft && !x.prerelease);
+    const lx = list.find(x => /linux/i.test(x.tag_name) && !x.draft);
+    if (lx){ const it = bullets(lx.body, /^this build/i); lxRel = {name: lx.name || lx.tag_name, date: lx.published_at, url: lx.html_url, items: it.length ? it : [T[lang].lx_soon]}; LINKS.linux = lx.html_url; }
     if (pc){ const it = bullets(pc.body, /^this build/i); pcRel = {name: pc.name || pc.tag_name, date: pc.published_at, url: pc.html_url, items: it.length ? it : pcRel.items}; LINKS.pc = pc.html_url; }
   }catch(e){}
   try{
@@ -410,9 +449,9 @@ async function loadNotes(){
 
 /* ---- download dialog with 30 s lock ---- */
 function openDl(p){
-  const d = T[lang], pc = p === "pc";
-  $("dl-title").textContent = pc ? d.pc : d.and;
-  $("dl-steps").innerHTML = li(pc ? d.pcSteps : d.andSteps);
+  const d = T[lang], pc = p === "pc", lx = p === "linux";
+  $("dl-title").textContent = lx ? d.lx : pc ? d.pc : d.and;
+  $("dl-steps").innerHTML = li(lx ? d.lxSteps : pc ? d.pcSteps : d.andSteps);
   const main = $("dl-main"), sec = $("dl-sec");
   let left = UNLOCK;
   const tick = () => {
@@ -427,8 +466,8 @@ function openDl(p){
     if (--left > 0) return tick();
     clearInterval(dlTimer);
     $("dl-status").textContent = d.ready; $("dl-count").textContent = "OK"; $("dl-bar").style.width = "100%";
-    main.className = "dl ready"; main.href = pc ? LINKS.pc : LINKS.patcher; main.textContent = "▷ " + (pc ? d.go_pc : d.go_and) + " ◁";
-    sec.className = "dl ready sec"; sec.href = pc ? LINKS.discord : LINKS.sai; sec.textContent = pc ? d.go_pc2 : d.go_and2;
+    main.className = "dl ready"; main.href = lx ? LINKS.linux : pc ? LINKS.pc : LINKS.patcher; main.textContent = "▷ " + (lx ? d.go_lx : pc ? d.go_pc : d.go_and) + " ◁";
+    sec.className = "dl ready sec"; sec.href = (pc || lx) ? LINKS.discord : LINKS.sai; sec.textContent = (pc || lx) ? d.go_pc2 : d.go_and2;
   }, 1000);
 }
 function closeDl(){ clearInterval(dlTimer); $("dl").classList.remove("open"); document.body.style.overflow = ""; }

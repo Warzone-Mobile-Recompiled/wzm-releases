@@ -434,8 +434,14 @@ async function loadNotes(){
   try{
     const list = await gh("/releases?per_page=30");
     const pc = list.find(x => /^WZM-RC/i.test(x.tag_name) && !/linux/i.test(x.tag_name) && !x.draft && !x.prerelease);
-    const lx = list.find(x => /linux/i.test(x.tag_name) && !x.draft);
-    if (lx){ const it = bullets(lx.body, /^this build/i); lxRel = {name: lx.name || lx.tag_name, date: lx.published_at, url: lx.html_url, items: it.length ? it : [T[lang].lx_soon]}; LINKS.linux = lx.html_url; }
+    let lx = list.find(x => /linux/i.test(x.tag_name) && !x.draft);
+    /* GitHub sorts releases by tag date, so the newest Linux release can be far down the list:
+       the Linux launcher's feed (linux/update.json on this site) names the current one. */
+    try{
+      const f = await (await fetch("linux/update.json", {cache:"no-store"})).json();
+      if (f && f.version && /linux/i.test(f.version) && (!lx || lx.tag_name !== f.version)) lx = await gh("/releases/tags/" + encodeURIComponent(f.version));
+    }catch(e){}
+    if (lx && !lx.draft){ const it = bullets(lx.body, /^this build/i); lxRel = {name: lx.name || lx.tag_name, date: lx.published_at, url: lx.html_url, items: it.length ? it : [T[lang].lx_soon]}; LINKS.linux = lx.html_url; }
     if (pc){ const it = bullets(pc.body, /^this build/i); pcRel = {name: pc.name || pc.tag_name, date: pc.published_at, url: pc.html_url, items: it.length ? it : pcRel.items}; LINKS.pc = pc.html_url; }
   }catch(e){}
   try{

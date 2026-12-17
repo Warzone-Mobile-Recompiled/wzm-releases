@@ -1,8 +1,8 @@
 {
- "build": 202612150931,
- "version": "WZM-Linux-RC4",
- "zip": "https://github.com/Warzone-Mobile-Recompiled/wzm-releases/releases/download/WZM-Linux-RC4/WZM-Linux-RC4.zip",
- "size": 64605878,
- "sha256": "bb57c62a777f167781aecd70242878768aec0afc277abd7ca8f09918c62b0cb9",
- "release": "https://github.com/Warzone-Mobile-Recompiled/wzm-releases/releases/tag/WZM-Linux-RC4"
+ "build": 202612170057,
+ "version": "WZM-Linux-RC5",
+ "zip": "https://github.com/Warzone-Mobile-Recompiled/wzm-releases/releases/download/WZM-Linux-RC5/WZM-Linux-RC5.zip",
+ "size": 64614011,
+ "sha256": "396332916d22617141a6242cb689592fa97a44e62df0ee1ecd03d50cf268606c",
+ "release": "https://github.com/Warzone-Mobile-Recompiled/wzm-releases/releases/tag/WZM-Linux-RC5"
 }

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Warzone Mobile Recompiled</title>
-<meta name="description" content="Warzone Mobile 3.10 with the Recomp Mod: native Windows PC and Linux port and patched Android build. No game files distributed.">
+<meta name="description" content="Warzone Mobile 3.10 with the Recomp Mod: native Windows PC and Linux port and patched Android build, with DMZ, new modes, maps and movement. No game files distributed.">
 <meta name="theme-color" content="#0b0b0b">
 <style>
 @font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format("woff2")}
@@ -39,6 +39,7 @@ b{color:#fff}
 .brand span em{font-style:normal;color:var(--y)}
 .tabs{display:flex;gap:4px;margin:0 auto;height:100%}
 .tabs a{display:flex;align-items:center;padding:0 14px;text-decoration:none;font:600 16px var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a{white-space:nowrap}
 .tabs a:hover{color:#fff}
 .tabs a.on{color:#fff;border-bottom-color:var(--y)}
 .tools{display:flex;gap:8px}
@@ -109,6 +110,24 @@ h3{margin:0 0 14px;font:700 26px/1.1 var(--cond);text-transform:uppercase;letter
 .card .btn.go{margin-top:auto;background:var(--y);color:var(--dark)}
 .card .btn.go:hover{filter:brightness(1.07)}
 
+/* what's new */
+.feat{background:var(--card);border-left:5px solid var(--y);margin-bottom:16px}
+.feat .pics{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#000}
+.feat .txt{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;padding:24px 28px 26px}
+.feat .shot,.tile .shot{display:block;width:100%}
+.feat p,.tile p{margin:0;color:#d3d3d6;font-size:15px}
+.feat .needs{margin:4px 0 0;align-content:start}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{background:var(--card);display:flex;flex-direction:column}
+.tile .txt{padding:18px 20px 22px}
+.tile h3{font-size:23px;margin-bottom:8px}
+.plat{color:var(--mute);font:600 14px var(--cond);letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+.also{margin-top:16px;padding:24px 26px;background:var(--card);border-left:5px solid var(--y)}
+.also .needs{margin:0;grid-template-columns:1fr 1fr;gap:9px 32px}
+.also.know{border-left-color:#9db7ff}
+.also.know .needs li::before{background:#9db7ff}
+@media (max-width:900px){.feat .txt{grid-template-columns:1fr;gap:14px}.tiles{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.tiles,.also .needs,.feat .pics{grid-template-columns:1fr}.feat .txt,.also{padding:20px}}
 /* patch notes */
 .rel{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .rel h3{margin:0}
@@ -167,6 +186,7 @@ footer .tools{flex-wrap:wrap}
     <a class="brand" href="#home"><i>WZ</i><span>Warzone <em>Recomp</em></span></a>
     <nav class="tabs" id="tabs">
       <a href="#home" data-t="nav_home">Home</a>
+      <a href="#new" data-t="nav_new">New</a>
       <a href="#install" data-t="nav_install">Install</a>
       <a href="#notes" data-t="nav_notes">Patch notes</a>
       <a href="#gameplay">Gameplay</a>
@@ -185,15 +205,15 @@ footer .tools{flex-wrap:wrap}
   <div class="wrap">
     <span class="kicker" data-t="kicker">Recomp Mod · Windows PC, Linux &amp; Android</span>
     <h1>Warzone Mobile <span>Recompiled</span></h1>
-    <p class="lead" data-t="lead">Warzone Mobile 3.10 kept alive. Offline matches with bots, multiplayer and Battle Royale, PC menus and online play. Free, and made from your own copy of the game.</p>
+    <p class="lead" data-t="lead">Warzone Mobile 3.10 kept alive. Battle Royale, Multiplayer and DMZ, offline with bots or online with friends, on PC and phone. Free, and made from your own copy of the game.</p>
     <div class="cta">
       <button class="play" type="button" onclick="openDl('pc')">
         <span class="face"><small>▷</small><span data-t="pc">Install on PC</span><small>◁</small></span>
-        <span class="strip"><span class="js-pc">WZM-RC53</span> · Windows 10/11 · Vulkan</span>
+        <span class="strip"><span class="js-pc">WZM-RC</span> · Windows 10/11 · Vulkan</span>
       </button>
       <button class="play alt" type="button" onclick="openDl('android')">
         <span class="face"><small>▷</small><span data-t="and">Install on Android</span><small>◁</small></span>
-        <span class="strip"><span data-t="and_strip">Patcher</span> · <span class="js-and">Build 202612111130</span></span>
+        <span class="strip"><span data-t="and_strip">Patcher</span> · <span class="js-and">Android</span></span>
       </button>
       <button class="play alt lx" type="button" onclick="openDl('linux')">
         <span class="face"><small>▷</small><span data-t="lx">Install on Linux</span><small>◁</small></span>
@@ -205,6 +225,16 @@ footer .tools{flex-wrap:wrap}
         <a class="btn cf" href="https://buymeacoffee.com/wzmrecomp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6V8zm13 1h1.5a2.5 2.5 0 0 1 0 5H17v-2h1.5a.5.5 0 0 0 0-1H17V9z"/></svg><span data-t="support">Support</span></a>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="blk" id="new">
+  <div class="wrap">
+    <div class="head"><small data-t="new_k">In the newest version</small><h2 data-t="new_t">What's new</h2></div>
+    <div id="feats"></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="also"><h3 data-t="also_t">Also new</h3><ul class="needs" id="also"></ul></div>
+    <div class="also know"><h3 data-t="know_t">Good to know</h3><ul class="needs" id="know"></ul></div>
   </div>
 </section>
 
@@ -242,12 +272,12 @@ footer .tools{flex-wrap:wrap}
     <div class="head"><small data-t="notes_k">Latest updates</small><h2 data-t="notes_t">Patch notes</h2></div>
     <div class="two three">
       <div class="card">
-        <div class="rel"><div><div class="sub">PC · Windows</div><h3 class="js-pc">WZM-RC53</h3></div><span id="pc-date"></span></div>
+        <div class="rel"><div><div class="sub">PC · Windows</div><h3 class="js-pc">WZM-RC</h3></div><span id="pc-date"></span></div>
         <ul class="notes" id="notes-pc"></ul>
         <a class="more" id="pc-link" href="https://github.com/Warzone-Mobile-Recompiled/wzm-releases/releases/latest" target="_blank" rel="noopener" data-t="all">All notes →</a>
       </div>
       <div class="card">
-        <div class="rel"><div><div class="sub">Android</div><h3 class="js-and">Build 202612111130</h3></div><span id="and-date"></span></div>
+        <div class="rel"><div><div class="sub">Android</div><h3 class="js-and">Android</h3></div><span id="and-date"></span></div>
         <ul class="notes caps" id="notes-and"></ul>
         <a class="more" href="https://github.com/Warzone-Mobile-Recompiled/wzm-releases/releases/tag/android" target="_blank" rel="noopener" data-t="all">All notes →</a>
       </div>
@@ -273,6 +303,8 @@ footer .tools{flex-wrap:wrap}
   <div class="wrap">
     <p data-t="foot">Community preservation project by the Warzone Mobile Recompiled team. Not affiliated with Activision. No game files are distributed; the game's content comes from its own servers.</p>
     <div class="tools">
+      <span class="chip" style="cursor:default" data-t="made">Made by Takeru</span>
+      <a class="chip" href="https://www.youtube.com/@WZMRecomp" target="_blank" rel="noopener">YouTube</a>
       <a class="chip cf" href="https://buymeacoffee.com/wzmrecomp" target="_blank" rel="noopener">Buy Me a Coffee</a>
       <a class="chip" href="https://github.com/Warzone-Mobile-Recompiled/wzm-releases" target="_blank" rel="noopener">GitHub</a>
       <a class="chip dc" href="https://discord.gg/dMMKMASgf" target="_blank" rel="noopener">Discord</a>
@@ -311,16 +343,17 @@ const LINKS = {
 };
 const UNLOCK = 30;
 const SHOTS = ["verdansk.jpg","rebirth.jpg","crash.png","rust.png","luxury.png"].map(f => "img/" + f);
+const GALLERY = SHOTS.length;   /* pictures of "What's new" are added behind these; the lightbox shows them all */
 
 const T = {
 en: {
-  nav_home:"Home", nav_install:"Install", nav_notes:"Patch notes",
+  nav_home:"Home", nav_new:"New", new_k:"In the newest version", new_t:"What's new", also_t:"Also new", know_t:"Good to know", made:"Made by Takeru", nav_install:"Install", nav_notes:"Patch notes",
   kicker:"Recomp Mod · Windows PC, Linux &amp; Android",
   lx:"Install on Linux", lx_strip:"Native · Vulkan", lx_sub:"Linux · test build", get_lx:"Download for Linux",
-  go_lx:"Open the Linux release", lx_none:"Test build", lx_soon:"The first Linux test build is on its way. Ask in Discord (#install-linux) to try it early.",
-  needLx:["64-bit x86 Linux, CPU with AVX2 (Intel Haswell / AMD Zen or newer) and a <b>Vulkan</b> driver","<b>clang, llvm, lld, SDL2</b> dev files and <b>python3-tk</b> (the package's <b>linux_check.py</b> prints the command)","About <b>8 GB</b> free + <b>12 GB</b> for the game content · <b>Your own Warzone Mobile 3.10 Lab .apks</b>"],
-  lxSteps:["Download the newest <b>WZM-RCxx-Linux.zip</b> and unpack it.","Run <b>bash wzm-launcher.sh</b>, browse to your <b>.apks</b> and press <b>Install / rebuild</b> (20–60 min).","Press <b>Play</b>. Updates come through the launcher. More in <b>README-linux.md</b> and #install-linux on Discord."],
-  lead:"Warzone Mobile 3.10 kept alive. Offline matches with bots, multiplayer and Battle Royale, PC menus and online play. Free, and made from your own copy of the game.",
+  go_lx:"Open the Linux release", lx_none:"Test build", lx_soon:"The Linux builds are on GitHub Releases. Help is in Discord (#install-linux).",
+  needLx:["64-bit x86 Linux, CPU with AVX2 (Intel Haswell / AMD Zen or newer) and a <b>Vulkan</b> driver","<b>clang, llvm, lld, SDL2</b> dev files and <b>python3-tk</b> (the package's <b>linux_check.py</b> prints the command)","About <b>8 GB</b> free, plus <b>31 GB</b> for the game content or <b>10 GB</b> with streamed textures · <b>Your own Warzone Mobile 3.10 Lab .apks</b>"],
+  lxSteps:["Download the newest <b>WZM-Linux-RCxx.zip</b> and unpack it.","Run <b>bash wzm-launcher.sh</b>, browse to your <b>.apks</b> and press <b>Install / rebuild</b> (20–60 min).","Press <b>Play</b>. Updates come through the launcher. More in <b>README-linux.md</b> and #install-linux on Discord."],
+  lead:"Warzone Mobile 3.10 kept alive. Battle Royale, Multiplayer and DMZ, offline with bots or online with friends, on PC and phone. Free, and made from your own copy of the game.",
   pc:"Install on PC", and:"Install on Android", and_strip:"Patcher", support:"Support",
   inst_k:"No game files here · bring your own Lab .apks", inst_t:"Install",
   get_pc:"Download for PC", get_and:"Open the patcher",
@@ -329,19 +362,19 @@ en: {
   foot:"Community preservation project by the Warzone Mobile Recompiled team. Not affiliated with Activision. No game files are distributed; the game's content comes from its own servers.",
   wait:"Read the steps · unlocks in", ready:"Unlocked", locked:s=>`🔒 ${s}s`,
   go_pc:"Open GitHub Releases", go_pc2:"Help on Discord", go_and:"Open the patcher", go_and2:"Get SAI",
-  needPc:["Windows 10 / 11, 64-bit, with a <b>Vulkan</b> graphics card","About <b>10 GB</b> free + <b>16 GB</b> for the game content","<b>Your own Warzone Mobile 3.10 Lab .apks</b>"],
-  needAnd:["The <b>64-bit ARM</b> phone or handheld you play on","<b>Your own Warzone Mobile 3.10 Lab .apks</b>","<b>SAI</b> (Split APKs Installer)"],
+  needPc:["Windows 10 / 11, 64-bit, with a <b>Vulkan</b> graphics card","About <b>10 GB</b> free, plus <b>31 GB</b> for the game content with every texture or <b>10 GB</b> with textures streamed while you play","<b>Your own Warzone Mobile 3.10 Lab .apks</b>"],
+  needAnd:["The <b>64-bit ARM</b> phone or handheld you play on","<b>Your own Warzone Mobile 3.10 Lab .apks</b>","<b>SAI</b> (Split APKs Installer)","For offline play: about <b>6 GB</b> for the maps or <b>21 GB</b> for everything"],
   pcSteps:["Download the newest <b>WZM-RCxx.zip</b> and unzip it.","Start <b>WZM Launcher.exe</b>, drop your <b>.apks</b> on it and press <b>Install</b> (20–60 min, it resumes if stopped).","Press <b>Play</b>. Updates install from the launcher; <b>F10</b> opens the PC settings."],
   andSteps:["Open the <b>patcher</b> on the phone, <b>PICK FILE(S)</b> → your Lab .apks.","<b>PATCH</b>, then <b>SAVE .APKS</b> and install it with <b>SAI</b> (uninstall a game with another signature first).","Start the game and press <b>PLAY</b>. Mod updates come by themselves."]
 },
 es: {
-  nav_home:"Inicio", nav_install:"Instalar", nav_notes:"Novedades",
+  nav_home:"Inicio", nav_new:"Nuevo", new_k:"En la versión más reciente", new_t:"Qué hay de nuevo", also_t:"También nuevo", know_t:"Bueno saberlo", made:"Creado por Takeru", nav_install:"Instalar", nav_notes:"Novedades",
   kicker:"Recomp Mod · Windows PC, Linux y Android",
   lx:"Instalar en Linux", lx_strip:"Nativo · Vulkan", lx_sub:"Linux · versión de prueba", get_lx:"Descargar para Linux",
-  go_lx:"Abrir la versión de Linux", lx_none:"Versión de prueba", lx_soon:"La primera versión de prueba para Linux está en camino. Pregunta en Discord (#install-linux) para probarla antes.",
-  needLx:["Linux x86 de 64 bits, CPU con AVX2 (Intel Haswell / AMD Zen o más nueva) y driver <b>Vulkan</b>","<b>clang, llvm, lld, SDL2</b> (archivos de desarrollo) y <b>python3-tk</b> (<b>linux_check.py</b> del paquete muestra el comando)","Unos <b>8 GB</b> libres + <b>12 GB</b> para el contenido · <b>Tu propio .apks Lab de Warzone Mobile 3.10</b>"],
-  lxSteps:["Descarga el <b>WZM-RCxx-Linux.zip</b> más reciente y descomprímelo.","Ejecuta <b>bash wzm-launcher.sh</b>, elige tu <b>.apks</b> y pulsa <b>Install / rebuild</b> (20–60 min).","Pulsa <b>Play</b>. Las actualizaciones llegan por el launcher. Más en <b>README-linux.md</b> y #install-linux en Discord."],
-  lead:"Warzone Mobile 3.10 sigue vivo. Partidas sin conexión con bots, multijugador y Battle Royale, menús de PC y juego online. Gratis, y creado a partir de tu propia copia del juego.",
+  go_lx:"Abrir la versión de Linux", lx_none:"Versión de prueba", lx_soon:"Las versiones de Linux están en GitHub Releases. Ayuda en Discord (#install-linux).",
+  needLx:["Linux x86 de 64 bits, CPU con AVX2 (Intel Haswell / AMD Zen o más nueva) y driver <b>Vulkan</b>","<b>clang, llvm, lld, SDL2</b> (archivos de desarrollo) y <b>python3-tk</b> (<b>linux_check.py</b> del paquete muestra el comando)","Unos <b>8 GB</b> libres, más <b>31 GB</b> para el contenido o <b>10 GB</b> con texturas en streaming · <b>Tu propio .apks Lab de Warzone Mobile 3.10</b>"],
+  lxSteps:["Descarga el <b>WZM-Linux-RCxx.zip</b> más reciente y descomprímelo.","Ejecuta <b>bash wzm-launcher.sh</b>, elige tu <b>.apks</b> y pulsa <b>Install / rebuild</b> (20–60 min).","Pulsa <b>Play</b>. Las actualizaciones llegan por el launcher. Más en <b>README-linux.md</b> y #install-linux en Discord."],
+  lead:"Warzone Mobile 3.10 sigue vivo. Battle Royale, Multijugador y DMZ, sin conexión con bots u online con amigos, en PC y móvil. Gratis, y creado a partir de tu propia copia del juego.",
   pc:"Instalar en PC", and:"Instalar en Android", and_strip:"Parcheador", support:"Apoyar",
   inst_k:"Aquí no hay archivos del juego · usa tu propio .apks Lab", inst_t:"Instalar",
   get_pc:"Descargar para PC", get_and:"Abrir el parcheador",
@@ -350,25 +383,86 @@ es: {
   foot:"Proyecto comunitario de preservación del equipo Warzone Mobile Recompiled. Sin relación con Activision. No se distribuyen archivos del juego; el contenido se descarga de los servidores del propio juego.",
   wait:"Lee los pasos · se desbloquea en", ready:"Desbloqueado", locked:s=>`🔒 ${s}s`,
   go_pc:"Abrir GitHub Releases", go_pc2:"Ayuda en Discord", go_and:"Abrir el parcheador", go_and2:"Descargar SAI",
-  needPc:["Windows 10 / 11 de 64 bits con gráfica <b>Vulkan</b>","Unos <b>10 GB</b> libres + <b>16 GB</b> para el contenido","<b>Tu propio .apks Lab de Warzone Mobile 3.10</b>"],
-  needAnd:["El móvil o portátil <b>ARM de 64 bits</b> en el que juegas","<b>Tu propio .apks Lab de Warzone Mobile 3.10</b>","<b>SAI</b> (Split APKs Installer)"],
+  needPc:["Windows 10 / 11 de 64 bits con gráfica <b>Vulkan</b>","Unos <b>10 GB</b> libres, más <b>31 GB</b> para el contenido con todas las texturas o <b>10 GB</b> si se cargan mientras juegas","<b>Tu propio .apks Lab de Warzone Mobile 3.10</b>"],
+  needAnd:["El móvil o portátil <b>ARM de 64 bits</b> en el que juegas","<b>Tu propio .apks Lab de Warzone Mobile 3.10</b>","<b>SAI</b> (Split APKs Installer)","Para jugar sin conexión: unos <b>6 GB</b> para los mapas o <b>21 GB</b> para todo"],
   pcSteps:["Descarga el <b>WZM-RCxx.zip</b> más reciente y descomprímelo.","Inicia <b>WZM Launcher.exe</b>, arrastra tu <b>.apks</b> y pulsa <b>Install</b> (20–60 min, continúa si se interrumpe).","Pulsa <b>Play</b>. Las actualizaciones llegan por el launcher; <b>F10</b> abre los ajustes de PC."],
   andSteps:["Abre el <b>parcheador</b> en el móvil, <b>PICK FILE(S)</b> → tu .apks Lab.","<b>PATCH</b>, después <b>SAVE .APKS</b> e instálalo con <b>SAI</b> (antes desinstala un juego con otra firma).","Inicia el juego y pulsa <b>PLAY</b>. Las actualizaciones del mod llegan solas."]
 }};
 
-/* patch notes: fallbacks, replaced by the live GitHub releases */
-let pcRel = {name:"WZM-RC53", date:"2026-12-11", url:LINKS.pc, items:[
-  "NEW: FSR 4 in the graphics settings (ENGINE UPSCALER = FSR 4). AMD cards get FSR 4, other cards FSR 3.1.",
-  "NEW: FRAME GENERATION on PC (DISPLAY, under V-SYNC): about twice the frames on screen.",
-  "FIX: Intel graphics (e.g. UHD 730) closed with DEV ERROR 12157 right after Play.",
-  "NEW: ONLINE: the host can set MAX PLAYERS (2 to 12) and KICK players."]};
-let andRel = {build:"202612111130", items:[
-  "NEW: PERFORMANCE OVERLAY (SETTINGS > DISPLAY), LIKE ON PC.",
-  "NEW: THE GAME RESTARTS ITSELF 5 SECONDS AFTER A MOD UPDATE HAS DOWNLOADED OR A CLASSIC MAP WAS INSTALLED OR REMOVED.",
-  "CHANGE: REALISTIC AND BATTLE ROYALE BOTS FIGHT MORE LIKE PLAYERS.",
-  "FIX: FRAME GENERATION AND THE HEAT GUARD TOGETHER: THE GAME KEEPS RENDERING AT LEAST 30 FPS (60 SHOWN) WHILE THE HEAT GUARD IS ON."]};
+/* ---- what's new ---- */
+const NEW = {
+en: {
+  feats: [
+    {pics:["dmz-loot.jpg","dmz-operators.jpg"], on:"PC and Android", h:"DMZ",
+     p:"A third way to play next to Warzone and Multiplayer. Land with a squad of three, loot, fight soldiers and reach an exit alive. What you carry out goes into your stash. What you die with is gone.",
+     li:["<b>Rebirth Island</b> on PC and Android, <b>Verdansk</b> on PC","Your base: stash, bank, gunsmith, 3D printer, vendor, orders and upgrades","Three operator slots, each with its own loadout, level and perks. Lose one in a raid and you have to buy them back.","Play with friends in one squad or against each other"]}
+  ],
+  tiles: [
+    {pic:"zombie-royale.jpg", on:"PC and Android", h:"Zombie Royale", p:"On Rebirth Island, eliminated players come back as zombies."},
+    {pic:"havoc.jpg", on:"PC and Android", h:"Havoc", p:"Resurgence with three random rules at a time. They change during the match."},
+    {pic:"zombie-rounds.jpg", on:"PC and Android", h:"Zombie Rounds", p:"Round after round of zombies, on Rebirth Island and the multiplayer maps."},
+    {pic:"nuketown.jpg", on:"PC and Android", h:"Nuketown", p:"The classic map is back. Install it on the launcher's CLASSIC MAPS page, on phones under EXTRAS."},
+    {pic:"scrapyard.jpg", on:"PC and Android", h:"Scrapyard and Bitvela", p:"Two more classic maps. Bitvela is not offered on phones whose graphics chip can't run it."},
+    {pic:"verdansk-snow.jpg", on:"PC and Android", h:"Snow, rain and night", p:"Rebirth Island and Verdansk in snow and dense fog. Rebirth Island also in rain, or at night with a torch."},
+    {pic:"omnimovement.jpg", on:"PC and Android", h:"Omnimovement", p:"Sprint, slide and dive in every direction, and lie on your back or side after a dive."},
+    {pic:"third-person.jpg", on:"PC and Android", h:"Third person", p:"In Multiplayer and Battle Royale. Online, the host's rule counts."},
+    {pic:"operators.jpg", on:"PC and Android", h:"Hidden operators", p:"SAS, Shadow Company and Unused Soldiers, new skins for Ghost, Price, Soap and Farah, and 14 blueprints the game never showed."}
+  ],
+  also: ["<b>Bit Party:</b> Team Deathmatch with voxel heads that grow with every kill","<b>Verdansk Battle Royale</b> with up to 150 players, you and 149 bots (PC)","<b>New gunsmith</b> with weapon stats and build codes you can share","<b>Private online games</b> with a password","<b>One new look</b> for all menus. They remember your map, mode and squad size.","<b>Texture streaming:</b> about 10 GB of game content instead of 31 (PC)","<b>Faster:</b> in our test on a handheld PC, Warzone with 40 bots went from about 95 to about 119 FPS","<b>Your own graphics driver</b>, for example Turnip, on phones with Adreno graphics (experiment)"],
+  know: ["Everyone has to update to play together. Older versions can't see or join your games.","After the update the PC launcher builds the game again. That takes 20 to 60 minutes.","Nuketown needs about 330 MB of download and 1.4 GB of free space while it installs.","Contract missions are off on phones for now."]
+},
+es: {
+  feats: [
+    {pics:["dmz-loot.jpg","dmz-operators.jpg"], on:"PC y Android", h:"DMZ",
+     p:"Una tercera forma de jugar junto a Warzone y Multijugador. Aterriza con un escuadrón de tres, busca botín, lucha contra soldados y llega vivo a una salida. Lo que sacas va a tu alijo. Lo que llevas al morir se pierde.",
+     li:["<b>Rebirth Island</b> en PC y Android, <b>Verdansk</b> en PC","Tu base: alijo, banco, armería, impresora 3D, vendedor, encargos y mejoras","Tres huecos de operador, cada uno con su equipamiento, nivel y ventajas. Si pierdes a uno en una incursión, tienes que recuperarlo pagando.","Juega con amigos en el mismo escuadrón o unos contra otros"]}
+  ],
+  tiles: [
+    {pic:"zombie-royale.jpg", on:"PC y Android", h:"Zombie Royale", p:"En Rebirth Island, los jugadores eliminados vuelven como zombis."},
+    {pic:"havoc.jpg", on:"PC y Android", h:"Havoc", p:"Resurgimiento con tres reglas al azar a la vez. Cambian durante la partida."},
+    {pic:"zombie-rounds.jpg", on:"PC y Android", h:"Zombie Rounds", p:"Ronda tras ronda de zombis, en Rebirth Island y en los mapas multijugador."},
+    {pic:"nuketown.jpg", on:"PC y Android", h:"Nuketown", p:"Vuelve el mapa clásico. Instálalo en la página CLASSIC MAPS del launcher, en móviles en EXTRAS."},
+    {pic:"scrapyard.jpg", on:"PC y Android", h:"Scrapyard y Bitvela", p:"Otros dos mapas clásicos. Bitvela no se ofrece en móviles cuyo chip gráfico no puede con él."},
+    {pic:"verdansk-snow.jpg", on:"PC y Android", h:"Nieve, lluvia y noche", p:"Rebirth Island y Verdansk con nieve y niebla densa. Rebirth Island también con lluvia, o de noche con linterna."},
+    {pic:"omnimovement.jpg", on:"PC y Android", h:"Omnimovimiento", p:"Esprinta, deslízate y lánzate en todas las direcciones, y quédate tumbado de espaldas o de lado."},
+    {pic:"third-person.jpg", on:"PC y Android", h:"Tercera persona", p:"En Multijugador y Battle Royale. Online cuenta la regla del anfitrión."},
+    {pic:"operators.jpg", on:"PC y Android", h:"Operadores ocultos", p:"SAS, Shadow Company y Unused Soldiers, aspectos nuevos para Ghost, Price, Soap y Farah, y 14 planos que el juego nunca mostró."}
+  ],
+  also: ["<b>Bit Party:</b> Duelo por equipos con cabezas de vóxeles que crecen con cada baja","<b>Battle Royale en Verdansk</b> con hasta 150 jugadores, tú y 149 bots (PC)","<b>Armería nueva</b> con estadísticas y códigos de montaje para compartir","<b>Partidas online privadas</b> con contraseña","<b>Un nuevo diseño</b> para todos los menús. Recuerdan tu mapa, modo y tamaño de escuadrón.","<b>Texturas en streaming:</b> unos 10 GB de contenido en lugar de 31 (PC)","<b>Más rápido:</b> en nuestra prueba en un PC portátil, Warzone con 40 bots pasó de unos 95 a unos 119 FPS","<b>Tu propio driver gráfico</b>, por ejemplo Turnip, en móviles con gráfica Adreno (experimento)"],
+  know: ["Todos tienen que actualizar para jugar juntos. Las versiones anteriores no ven tus partidas ni pueden unirse.","Tras la actualización, el launcher de PC vuelve a compilar el juego. Tarda de 20 a 60 minutos.","Nuketown necesita unos 330 MB de descarga y 1,4 GB libres durante la instalación.","Los contratos están desactivados en móviles por ahora."]
+}};
+function shotBtn(f, alt){ const s = "img/" + f; let i = SHOTS.indexOf(s); if (i < 0) i = SHOTS.push(s) - 1; return `<button class="shot" type="button" onclick="openLb(${i})"><img src="${s}" alt="${alt}" loading="lazy"></button>`; }
+function renderNew(){
+  const d = NEW[lang];
+  $("feats").innerHTML = d.feats.map(x => `<article class="feat"><div class="pics">${x.pics.map(f => shotBtn(f, x.h)).join("")}</div><div class="txt"><div><div class="plat">${x.on}</div><h3>${x.h}</h3><p>${x.p}</p></div><ul class="needs">${li(x.li)}</ul></div></article>`).join("");
+  $("tiles").innerHTML = d.tiles.map(x => `<article class="tile">${shotBtn(x.pic, x.h)}<div class="txt"><div class="plat">${x.on}</div><h3>${x.h}</h3><p>${x.p}</p></div></article>`).join("");
+  $("also").innerHTML = li(d.also); $("know").innerHTML = li(d.know);
+}
 
-let lxRel = null; /* newest release whose tag contains "linux" (none published yet) */
+/* patch notes: fallbacks, replaced by the live GitHub releases */
+/* The section "What's new" describes the version after WZM-RC62. Until that is on GitHub, the page says so by itself. */
+const isOut = () => { const m = /RC(\d+)/i.exec(pcRel.name); return !m || +m[1] > 62; };
+const BEFORE = {
+en: {new_k:"Coming with the next version", lead:"Warzone Mobile 3.10 kept alive. Offline matches with bots, multiplayer and Battle Royale, PC menus and online play. Free, and made from your own copy of the game.",
+  pc:"About <b>10 GB</b> free + <b>16 GB</b> for the game content", lx:"About <b>8 GB</b> free + <b>12 GB</b> for the game content · <b>Your own Warzone Mobile 3.10 Lab .apks</b>"},
+es: {new_k:"Llega con la próxima versión", lead:"Warzone Mobile 3.10 sigue vivo. Partidas sin conexión con bots, multijugador y Battle Royale, menús de PC y juego online. Gratis, y creado a partir de tu propia copia del juego.",
+  pc:"Unos <b>10 GB</b> libres + <b>16 GB</b> para el contenido", lx:"Unos <b>8 GB</b> libres + <b>12 GB</b> para el contenido · <b>Tu propio .apks Lab de Warzone Mobile 3.10</b>"}
+};
+function renderVersion(){
+  const d = T[lang], o = BEFORE[lang], out = isOut(), swap = (a, i, t) => out ? a : a.map((x, k) => k === i ? t : x);
+  document.querySelector('[data-t="new_k"]').innerHTML = out ? d.new_k : o.new_k;
+  document.querySelector('[data-t="lead"]').innerHTML = out ? d.lead : o.lead;
+  $("need-pc").innerHTML = li(swap(d.needPc, 1, o.pc)); $("need-lx").innerHTML = li(swap(d.needLx, 2, o.lx));
+  $("need-and").innerHTML = li(out ? d.needAnd : d.needAnd.slice(0, 3));
+}
+let pcRel = {name:"WZM-RC", date:"", url:LINKS.pc, items:[
+  "NEW: DMZ, a third way to play next to Warzone and Multiplayer.",
+  "NEW: Zombie Royale, Havoc, Zombie Rounds and Bit Party.",
+  "NEW: classic maps Nuketown, Scrapyard and Bitvela.",
+  "NEW: omnimovement and third person."]};
+let andRel = {build:"", items:pcRel.items};
+
+let lxRel = null; /* newest release whose tag contains "linux" */
 
 let lang = "en", dlTimer = null, lbIdx = 0;
 const $ = id => document.getElementById(id);
@@ -382,9 +476,9 @@ function setLang(l){
   document.documentElement.lang = l;
   $("langBtn").textContent = l === "es" ? "EN" : "ES";
   document.querySelectorAll("[data-t]").forEach(el => { const v = d[el.dataset.t]; if (typeof v === "string") el.innerHTML = v; });
-  $("need-pc").innerHTML = li(d.needPc); $("need-and").innerHTML = li(d.needAnd);
   $("steps-pc").innerHTML = li(d.pcSteps); $("steps-and").innerHTML = li(d.andSteps);
-  $("need-lx").innerHTML = li(d.needLx); $("steps-lx").innerHTML = li(d.lxSteps);
+  $("steps-lx").innerHTML = li(d.lxSteps);
+  renderNew();
   renderNotes();
 }
 
@@ -416,8 +510,9 @@ function noteItems(items){
 function fmtDate(d){ return isNaN(d) ? "" : d.toLocaleDateString(lang === "es" ? "es-ES" : "en-GB", {day:"numeric", month:"short", year:"numeric"}); }
 function buildDate(b){ const m = /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/.exec(b || ""); return m ? new Date(+m[1], m[2]-1, +m[3], +m[4], +m[5]) : new Date(NaN); }
 function renderNotes(){
+  renderVersion();
   document.querySelectorAll(".js-pc").forEach(e => e.textContent = pcRel.name);
-  document.querySelectorAll(".js-and").forEach(e => e.textContent = "Build " + andRel.build);
+  document.querySelectorAll(".js-and").forEach(e => e.textContent = andRel.build ? "Build " + andRel.build : "Android");
   $("pc-date").textContent = fmtDate(new Date(pcRel.date));
   $("and-date").textContent = fmtDate(buildDate(andRel.build));
   $("pc-link").href = pcRel.url;
@@ -479,7 +574,7 @@ function openDl(p){
 function closeDl(){ clearInterval(dlTimer); $("dl").classList.remove("open"); document.body.style.overflow = ""; }
 
 /* ---- gallery ---- */
-$("gallery").innerHTML = SHOTS.map((s,i) => `<button class="shot" type="button" onclick="openLb(${i})"><img src="${s}" alt="Screenshot ${i+1}"></button>`).join("");
+$("gallery").innerHTML = SHOTS.slice(0, GALLERY).map((s,i) => `<button class="shot" type="button" onclick="openLb(${i})"><img src="${s}" alt="Screenshot ${i+1}"></button>`).join("");
 function openLb(i){ lbIdx = i; $("lb-img").src = SHOTS[i]; $("lb").classList.add("open"); document.body.style.overflow = "hidden"; }
 function closeLb(){ $("lb").classList.remove("open"); document.body.style.overflow = ""; }
 function lbGo(n){ lbIdx = (lbIdx + n + SHOTS.length) % SHOTS.length; $("lb-img").src = SHOTS[lbIdx]; }
@@ -489,7 +584,7 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---- active tab ---- */
-const secs = ["home","install","notes","gameplay"].map($);
+const secs = ["home","new","install","notes","gameplay"].map($);
 const tabs = [...document.querySelectorAll("#tabs a")];
 function markTab(){
   let cur = "home";
